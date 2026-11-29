@@ -402,10 +402,7 @@ import '../styles/room.css';
                   <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="18" rx="2" fill="#d9d9d9" stroke="#000"/><rect x="6" y="7" width="20" height="12" fill="#008080" stroke="#000"/><path d="M13 9h6v2h-6z" fill="#7cf2c4"/><path d="M2 23h28v4H2z" fill="#c8c8c8" stroke="#000"/><path d="M12 24h8v1.5h-8z" fill="#555"/></svg>
                   <span>My Computer</span>
                 </button>
-                <button class="wicon" type="button" data-open="mines">
-                  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" fill="#c0c0c0" stroke="#000" stroke-width="1.5"/><rect x="3" y="3" width="26" height="3" fill="#fff"/><rect x="3" y="3" width="3" height="26" fill="#fff"/><rect x="3" y="26" width="26" height="3" fill="#808080"/><rect x="26" y="3" width="3" height="26" fill="#808080"/><path d="M16 8v18M7 17h18M10 11l12 12M22 11L10 23" stroke="#000" stroke-width="2"/><circle cx="16" cy="17" r="6" fill="#000"/><rect x="14" y="15" width="3" height="3" fill="#fff"/></svg>
-                  <span>Minesweeper</span>
-                </button>
+                <div id="appIcons" style="display:contents"></div>
                 <button class="wicon" type="button" data-open="solitaire">
                   <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="16" height="22" rx="2" fill="#fff" stroke="#000" transform="rotate(-8 12 17)"/><rect x="11" y="5" width="17" height="23" rx="2" fill="#fff" stroke="#000"/><text x="19.5" y="15" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#b3132b">♥</text><text x="19.5" y="25" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#b3132b">♦</text></svg>
                   <span>Solitaire</span>
@@ -451,23 +448,6 @@ import '../styles/room.css';
                 <div class="win-body">
                   <div class="np"><h3>Hi, I'm Gabriel.</h3><p>I build things in Toronto. This desktop is a small tribute to the computer I grew up on.</p><p>The yellow folders are my latest GitHub projects; they open in a new tab.</p><p>Minesweeper and Solitaire both work. Right-click to plant a flag, or use Flag mode on a phone. Double-click a solitaire card to send it straight up.</p><p>Find me at <a href="https://github.com/GabrielCiolac" target="_blank" rel="noopener">github.com/GabrielCiolac</a> or <a href="https://www.linkedin.com/in/gabriel-ciolac/" target="_blank" rel="noopener">LinkedIn</a>.</p><p>-- Gabriel</p></div>
                   <p class="drive-status" id="crtMsg">Double-click a shortcut. Or single-click. I'm not the police.</p>
-                </div>
-              </section>
-
-              <!-- Minesweeper -->
-              <section class="win" id="win-mines" data-win="mines" hidden aria-label="Minesweeper">
-                <div class="win-title"><span class="t">Minesweeper</span><button class="win-btn" type="button" data-min aria-label="Minimize">–</button><button class="win-btn" type="button" data-close aria-label="Close">×</button></div>
-                <div class="win-menu"><span>Game</span><span>Help</span></div>
-                <div class="win-body">
-                  <div class="ms">
-                    <div class="ms-top">
-                      <div class="ms-led" id="msMines" aria-label="Mines remaining">010</div>
-                      <button class="ms-face" id="msFace" type="button" aria-label="New game">🙂</button>
-                      <div class="ms-led" id="msTime" aria-label="Seconds elapsed">000</div>
-                    </div>
-                    <div class="ms-board" id="msBoard" role="grid" aria-label="Minesweeper board"></div>
-                    <div class="ms-foot"><button class="w98-btn" id="msFlag" type="button" aria-pressed="false">Flag mode: off</button><span class="ms-hint">Right-click plants a flag</span></div>
-                  </div>
                 </div>
               </section>
 
@@ -536,7 +516,7 @@ import '../styles/room.css';
               <div class="start" id="startMenu" hidden role="menu" aria-label="Start menu">
                 <div class="start-banner" aria-hidden="true">GabeOS<b>98</b></div>
                 <div class="start-list">
-                  <button class="start-item" type="button" role="menuitem" data-open="mines"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" fill="#c0c0c0" stroke="#000"/><circle cx="16" cy="17" r="6" fill="#000"/><path d="M16 8v18M7 17h18M10 11l12 12M22 11L10 23" stroke="#000" stroke-width="2"/></svg>Minesweeper</button>
+                  <div id="startApps" style="display:contents"></div>
                   <button class="start-item" type="button" role="menuitem" data-open="solitaire"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="5" width="17" height="23" rx="2" fill="#fff" stroke="#000"/><text x="19.5" y="20" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#b3132b">♦</text></svg>Solitaire</button>
                   <div class="start-sep"></div>
                   <button class="start-item" type="button" role="menuitem" data-open="about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="#fff6e4" stroke="#000"/><path d="M20 3v7h6" fill="none" stroke="#000"/><path d="M11 15h11M11 19h11M11 23h8" stroke="#000"/></svg>README.TXT</button>

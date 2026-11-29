@@ -450,7 +450,6 @@ body {
 #win-computer { width: min(380px, calc(100% - 10px)); }
 #win-about { width: min(450px, calc(100% - 10px)); }
 #win-recycle, #win-shutdown { width: min(330px, calc(100% - 10px)); }
-#win-mines { width: 310px; }
 #win-sol { width: min(540px, calc(100% - 10px)); }
 .win-title { display: flex; align-items: center; gap: 4px; height: 20px; padding: 0 2px 0 3px; flex: none;
   background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font-weight: 700; font-size: 11px; cursor: default; touch-action: none; }
@@ -557,27 +556,7 @@ body {
 .start-item .arrow { margin-left: auto; font-size: 9px; }
 .start-sep { height: 2px; margin: 3px 5px; border-top: 1px solid #808080; border-bottom: 1px solid #fff; }
 
-/* minesweeper */
-.ms { width: fit-content; margin: 0 auto; display: grid; gap: 5px; --mc: clamp(19px, 5vw, 24px); }
-.ms-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 3px 5px; background: #c0c0c0;
-  border: 2px solid; border-color: #808080 #fff #fff #808080; }
-.ms-led { font: 700 19px/1 "Courier New", monospace; color: #ff2020; background: #000; padding: 3px 4px 2px; letter-spacing: 1px; text-shadow: 0 0 3px #ff2020; }
-.ms-face { width: 28px; height: 28px; display: grid; place-items: center; font-size: 16px; line-height: 1; padding: 0; background: #c0c0c0;
-  border: 2px solid; border-color: #fff #000 #000 #fff; cursor: default; }
-.ms-face:active { border-color: #000 #fff #fff #000; }
-.ms-board { display: grid; width: fit-content; padding: 3px; background: #c0c0c0; border: 3px solid; border-color: #808080 #fff #fff #808080; touch-action: manipulation; }
-.ms-cell { width: var(--mc); height: var(--mc); display: grid; place-items: center; padding: 0; font: 700 calc(var(--mc) * .64)/1 Tahoma, sans-serif;
-  color: #000; background: #c0c0c0; border: 2px solid; border-color: #fff #808080 #808080 #fff; cursor: default; }
-.ms-cell.open { border: 1px solid #b8b8b8; background: #c0c0c0; }
-.ms-cell.flag { color: #c00000; }
-.ms-cell.mine { color: #000; font-size: calc(var(--mc) * .72); }
-.ms-cell.boom { background: #e22; }
-.ms-cell.bad { background: #ffc8c8; color: #c00000; }
-.ms-cell.n1 { color: #0000ff; } .ms-cell.n2 { color: #008000; } .ms-cell.n3 { color: #ff0000; } .ms-cell.n4 { color: #000080; }
-.ms-cell.n5 { color: #800000; } .ms-cell.n6 { color: #008080; } .ms-cell.n7 { color: #000; } .ms-cell.n8 { color: #808080; }
-.ms-cell:focus-visible, .card:focus-visible { outline: 2px solid #ffe14d; outline-offset: -2px; }
-.ms-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.ms-hint { color: #333; font-size: 10px; }
+.card:focus-visible { outline: 2px solid #ffe14d; outline-offset: -2px; }
 
 /* solitaire */
 .sol { --cw: clamp(30px, 7.4vw, 54px); display: flex; flex-direction: column; gap: 8px; min-height: 100%; }

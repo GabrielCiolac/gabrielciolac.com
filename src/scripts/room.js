@@ -5,6 +5,7 @@ import * as RoomLogic from './logic.js';
 import * as Win98 from './win98.js';
 import * as RoomAlbum from './album.js';
 import { RoomSound } from './sound.js';
+import { initAppHost } from '../apps/host.js';
 
 window.RoomLogic = RoomLogic;
 window.Win98 = Win98;
@@ -89,7 +90,9 @@ window.RoomSound = RoomSound;
   const hideTip = () => tip.classList.remove('show');
   function openLayer(id, focusSel) { lastFocus = document.activeElement; hideTip(); $(id).hidden = false; (focusSel ? $(focusSel) : $(id)).focus(); }
   let quietClose = false; // the shutdown already played its own switch-off
+  let deskToken = 0;      // bumped on every close/power-off; pending app loads abort
   function closeLayers() {
+    if (!$('#deskOv').hidden) deskToken += 1;
     if (!$('#deskOv').hidden && !quietClose) window.RoomSound && window.RoomSound.play('crtoff');
     quietClose = false;
     ['#scrim', '#lightbox', '#deskOv'].forEach(s => $(s).hidden = true);
@@ -186,23 +189,21 @@ window.RoomSound = RoomSound;
   /* ================= GabeOS 98 desktop ================= */
   const W98 = window.Win98;
   const deskOverlay = $('#deskOv'), deskRoot = $('#w98'), deskDesktop = $('#w98Desktop');
-  const winNodes = Array.from(document.querySelectorAll('.win'));
   const taskBtns = $('#taskBtns'), startMenu = $('#startMenu'), startBtn = $('#startBtn');
   const WIN_TITLE = {};
-  winNodes.forEach((w) => {
-    const t = w.querySelector('.win-title .t');
-    WIN_TITLE[w.dataset.win] = t ? t.textContent : w.dataset.win;
-  });
+  const winMap = new Map();
   let zTop = 10;
 
   const deskNarrow = () => deskRoot.getBoundingClientRect().width < 560;
-  const winNode = (id) => winNodes.find((w) => w.dataset.win === id);
+  const winNode = (id) => winMap.get(id) || null;
+  const windowFor = (id) => winMap.get(id) || null;
+  const allWins = () => [...winMap.values()];
   function bringFront(el) { zTop += 1; el.style.zIndex = String(zTop); }
   const TASKBAR_H = 30; // the taskbar sits inside the desktop area; windows keep clear of it
   function clampWin(el) {
     const box = deskDesktop.getBoundingClientRect();
     if (deskNarrow()) { el.style.left = '4px'; el.style.top = '4px'; el.style.width = 'calc(100% - 8px)'; el.dataset.mobile = '1'; return; }
-    if (el.dataset.mobile) { el.style.width = ''; delete el.dataset.mobile; }
+    if (el.dataset.mobile) { el.style.width = el.dataset.winWidth ? el.dataset.winWidth + 'px' : ''; delete el.dataset.mobile; }
     const maxX = Math.max(0, box.width - el.offsetWidth - 4);
     const maxY = Math.max(0, box.height - TASKBAR_H - el.offsetHeight - 4);
     el.style.left = Math.min(Math.max(0, parseFloat(el.style.left) || 0), maxX) + 'px';
@@ -210,9 +211,9 @@ window.RoomSound = RoomSound;
   }
   function placeWin(el) {
     const box = deskDesktop.getBoundingClientRect();
-    el.style.width = '';
     if (box.width < 560) { el.style.left = '4px'; el.style.top = '4px'; el.style.width = 'calc(100% - 8px)'; el.dataset.mobile = '1'; return; }
-    const n = winNodes.filter((w) => !w.hidden).length - 1;
+    el.style.width = el.dataset.winWidth ? el.dataset.winWidth + 'px' : '';
+    const n = allWins().filter((w) => !w.hidden).length - 1;
     const x = Math.max(6, Math.round((box.width - el.offsetWidth) / 2) + n * 18);
     const y = Math.max(6, Math.round((box.height - TASKBAR_H - el.offsetHeight) / 2) + n * 16);
     el.style.left = x + 'px'; el.style.top = y + 'px';
@@ -230,18 +231,18 @@ window.RoomSound = RoomSound;
     return b;
   }
   function syncTasks() {
-    winNodes.forEach((w) => {
-      const b = taskBtns.querySelector(`[data-task="${w.dataset.win}"]`);
+    winMap.forEach((w, id) => {
+      const b = taskBtns.querySelector(`[data-task="${id}"]`);
       if (b) b.setAttribute('aria-pressed', String(!w.hidden));
     });
   }
   function openWin(id) {
     const el = winNode(id); if (!el) return;
     hideWizard();
-    if (id === 'mines' && !msState) msReset();
     if (id === 'solitaire' && !solState) solNew();
     const firstOpen = el.hidden;
     el.hidden = false;
+    if (el.dataset.mobile) clampWin(el);  // restore the desktop width after a rotate
     bringFront(el);
     taskButton(id).setAttribute('aria-pressed', 'true');
     if (firstOpen && !el.dataset.placed) { el.dataset.placed = '1'; placeWin(el); }
@@ -263,6 +264,22 @@ window.RoomSound = RoomSound;
     el.hidden = true;
     syncTasks();
   }
+  function destroyWindow(id) {
+    const el = winNode(id); if (!el) return;
+    if (typeof el._appUnmount === 'function') { try { el._appUnmount(); } catch (e) { /* keep cleaning */ } }
+    el.remove();
+    winMap.delete(id); delete WIN_TITLE[id];
+    const b = taskBtns.querySelector(`[data-task="${id}"]`);
+    if (b) b.remove();
+    syncTasks();
+  }
+  function setWindowTitle(id, text) {
+    const el = winNode(id); if (!el) return;
+    const t = el.querySelector('.win-title .t'); if (t) t.textContent = text;
+    WIN_TITLE[id] = text;
+    const b = taskBtns.querySelector(`[data-task="${id}"]`);
+    if (b) b.textContent = text;
+  }
   function toggleStart(force) {
     const show = force === undefined ? startMenu.hidden : force;
     startMenu.hidden = !show;
@@ -273,14 +290,10 @@ window.RoomSound = RoomSound;
   deskRoot.addEventListener('click', (e) => {
     if (!e.target.closest('#startMenu') && !e.target.closest('#startBtn')) toggleStart(false);
   });
-  document.querySelectorAll('[data-open]').forEach((el) => {
-    el.addEventListener('click', () => {
-      const id = el.dataset.open;
-      if (id === 'wizard') { summonWizard(); toggleStart(false); return; }
-      openWin(id);
-    });
-  });
-  winNodes.forEach((w) => {
+
+  /* Window chrome is wired once per node, whether it came from the page or from
+     createWindow(). Dynamic app windows keep their unmount hook on the node. */
+  function wireWindow(w) {
     w.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeWin(w.dataset.win)));
     w.querySelectorAll('[data-min]').forEach((b) => b.addEventListener('click', () => minimizeWin(w.dataset.win)));
     w.addEventListener('pointerdown', () => bringFront(w), true);
@@ -306,16 +319,60 @@ window.RoomSound = RoomSound;
       bar.addEventListener('pointerup', end);
       bar.addEventListener('pointercancel', end);
     });
-  });
+  }
+  function registerWindow(w) {
+    const id = w.dataset.win;
+    if (!id) return w;
+    winMap.set(id, w);
+    const t = w.querySelector('.win-title .t');
+    WIN_TITLE[id] = t ? t.textContent : id;
+    wireWindow(w);
+    return w;
+  }
+  document.querySelectorAll('.win').forEach(registerWindow);
+
+  function createWindow({ id, title, menu = [], width }) {
+    const w = document.createElement('section');
+    w.className = 'win';
+    w.id = `win-${id}`;
+    w.dataset.win = id;
+    w.hidden = true;
+    w.setAttribute('aria-label', title);
+
+    const bar = document.createElement('div'); bar.className = 'win-title';
+    const name = document.createElement('span'); name.className = 't'; name.textContent = title;
+    const min = document.createElement('button');
+    min.type = 'button'; min.className = 'win-btn'; min.dataset.min = ''; min.setAttribute('aria-label', 'Minimize'); min.textContent = '–';
+    const close = document.createElement('button');
+    close.type = 'button'; close.className = 'win-btn'; close.dataset.close = ''; close.setAttribute('aria-label', 'Close'); close.textContent = '×';
+    bar.append(name, min, close);
+    w.append(bar);
+
+    if (menu.length) {
+      const menuEl = document.createElement('div'); menuEl.className = 'win-menu';
+      menu.forEach((label) => { const item = document.createElement('span'); item.textContent = label; menuEl.append(item); });
+      w.append(menuEl);
+    }
+
+    const body = document.createElement('div'); body.className = 'win-body';
+    w.append(body);
+
+    if (width) w.dataset.winWidth = String(width);
+    deskDesktop.append(w);
+    registerWindow(w);
+    return w;
+  }
+
   window.addEventListener('resize', () => {
     if (deskOverlay.hidden) return;
-    winNodes.forEach((w) => { if (!w.hidden) clampWin(w); });
+    allWins().forEach((w) => { if (!w.hidden) clampWin(w); });
   });
   deskOverlay.addEventListener('click', (e) => { if (e.target.id === 'deskOv') closeLayers(); });
   let powering = 'on'; // 'on' -> 'off-anim' (chime + CRT collapse) -> actually shut down
   function shutDownDesk() {
     const scr = document.querySelector('#deskOv .screen');
     if (powering === 'off-anim') return;            // already switching off
+    if (powering === 'on') deskToken += 1;          // abort app loads still in flight
     if (powering === 'on' && scr) {
       powering = 'off-anim';
       window.RoomSound && window.RoomSound.play('shutdown');
@@ -326,12 +383,21 @@ window.RoomSound = RoomSound;
     }
     powering = 'on';
     booted = false; try { sessionStorage.removeItem('gabe-booted'); } catch (e) { /* fine */ }
-    winNodes.forEach((w) => { w.hidden = true; delete w.dataset.placed; });
+    winMap.forEach((w, id) => {
+      if (w.dataset.dynamic === '1') {
+        // App windows do not survive a shutdown: unmount, remove, forget.
+        if (typeof w._appUnmount === 'function') { try { w._appUnmount(); } catch (e) { /* keep shutting down */ } }
+        w.remove();
+        winMap.delete(id);
+        delete WIN_TITLE[id];
+        const b = taskBtns.querySelector(`[data-task="${id}"]`);
+        if (b) b.remove();
+      } else {
+        w.hidden = true; delete w.dataset.placed;
+      }
+    });
     taskBtns.innerHTML = '';
     hideWizard();
-    clearInterval(msTimer); msTimer = null;
-    msState = null;
-    $('#msBoard').innerHTML = '';
     solState = null; solSel = null; solHistory = []; solWon = false;
     $('#solMsg').textContent = ''; $('#solMsg').classList.remove('won');
     closeLayers();
@@ -482,6 +548,33 @@ window.RoomSound = RoomSound;
     if (!e.target.closest('#wiz') && e.target.closest('.win')) hideWizard();
   }, true);
 
+  /* ---- apps: the registry fills the desktop and Start menu, then opens windows ---- */
+  const RoomDesktopApi = {
+    openWindow: openWin,
+    closeWindow: closeWin,
+    createWindow,
+    registerWindow,
+    windowFor,
+    closeStart: () => toggleStart(false),
+    wizardSay,
+    destroyWindow,
+    setWindowTitle,
+    token: () => deskToken,
+    isActive: (token) => token === deskToken && !deskOverlay.hidden,
+  };
+  window.RoomDesktop = RoomDesktopApi;
+  const apps = initAppHost(RoomDesktopApi);
+
+  // One delegated handler covers legacy shortcuts, Start-menu items and the
+  // drive buttons inside My Computer. Registry icons call openApp directly.
+  deskRoot.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-open]');
+    if (!el || !deskRoot.contains(el)) return;
+    const id = el.dataset.open;
+    if (id === 'wizard') { summonWizard(); toggleStart(false); return; }
+    apps.openApp(id);
+  });
+
   /* ---- boot: BIOS check, GabeOS 98 splash, then the desktop with its chime ---- */
   const S = window.RoomSound;
   let booted = (() => { try { return sessionStorage.getItem('gabe-booted') === '1'; } catch (e) { return false; } })();
@@ -539,105 +632,6 @@ window.RoomSound = RoomSound;
       wizWelcomeT = setTimeout(() => { if (!deskOverlay.hidden) wizardSay(WIZ_TIPS[wizIndex]); }, 900);
     }
   }
-
-  /* ---- Minesweeper ---- */
-  let msState = null, msTimer = null, msSeconds = 0, msFlagMode = false;
-  const MS_SIZE = 9, MS_MINES = 10;
-  const msLed = (n) => (n < 0 ? '-' + String(Math.min(99, -n)).padStart(2, '0') : String(Math.min(999, n)).padStart(3, '0'));
-  function msBuild() {
-    const board = $('#msBoard');
-    board.innerHTML = '';
-    board.style.gridTemplateColumns = `repeat(${MS_SIZE}, var(--mc))`;
-    for (let i = 0; i < MS_SIZE * MS_SIZE; i++) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'ms-cell'; b.dataset.i = String(i);
-      b.setAttribute('role', 'gridcell');
-      board.append(b);
-    }
-  }
-  function msReset() {
-    msState = W98.minesweeper(MS_SIZE, MS_SIZE, MS_MINES);
-    clearInterval(msTimer); msTimer = null; msSeconds = 0;
-    $('#msFace').textContent = '🙂';
-    $('#msTime').textContent = '000';
-    msRender();
-  }
-  function msRender() {
-    const board = $('#msBoard');
-    if (!board.children.length) msBuild();
-    msState.cells.forEach((c, i) => {
-      const el = board.children[i];
-      let cls = 'ms-cell';
-      if (c.open) cls += ' open';
-      if (c.flag) cls += ' flag';
-      if (c.open && c.mine) cls += ' mine';
-      if (c.open && c.adj) cls += ' n' + c.adj;
-      if (msState.lost && c.mine && !c.flag) cls += ' boom';
-      if (msState.lost && c.flag && !c.mine) cls += ' bad';
-      el.className = cls;
-      let text = '';
-      if (msState.lost && c.flag && !c.mine) text = '✕';
-      else if (c.open && c.mine) text = '✹';
-      else if (c.flag) text = '⚑';
-      else if (c.open && c.adj) text = String(c.adj);
-      el.textContent = text;
-      const what = c.open ? (c.mine ? 'mine' : c.adj ? c.adj + ' nearby mines' : 'empty') : c.flag ? 'flagged' : 'hidden';
-      el.setAttribute('aria-label', `Row ${Math.floor(i / MS_SIZE) + 1}, column ${(i % MS_SIZE) + 1}: ${what}`);
-    });
-    $('#msMines').textContent = msLed(W98.remaining(msState));
-  }
-  function msTick() {
-    if (msTimer) return;
-    msTimer = setInterval(() => {
-      msSeconds = Math.min(999, msSeconds + 1);
-      $('#msTime').textContent = msLed(msSeconds);
-    }, 1000);
-  }
-  function msStop() { clearInterval(msTimer); msTimer = null; }
-  const snd = (n, a) => window.RoomSound && window.RoomSound.play(n, a);
-  const msOpenCount = () => msState ? msState.cells.filter((c) => c.open).length : 0;
-  function msSound(r, before) {
-    if (r.lost) snd('boom');
-    else if (r.won) snd('win');
-    else if (r.changed) { const n = msOpenCount() - before; snd(n > 3 ? 'cascade' : 'tick', n); }
-  }
-  function msResult(r) {
-    if (r.lost) { msStop(); $('#msFace').textContent = '😵'; wizardSay('Boom. That was a mine. Click the little face to start a new board.'); }
-    else if (r.won) { msStop(); $('#msFace').textContent = '😎'; wizardSay('Minesweeper cleared. Extremely 1998 of you.'); }
-  }
-  $('#msBoard').addEventListener('click', (e) => {
-    const cell = e.target.closest('.ms-cell');
-    if (!cell || !msState || msState.lost || msState.won) return;
-    const i = Number(cell.dataset.i);
-    if (msFlagMode) { if (W98.toggleFlag(msState, i)) snd(msState.cells[i].flag ? 'flag' : 'unflag'); msRender(); return; }
-    const wasStarted = msState.started, before = msOpenCount();
-    const r = W98.reveal(msState, i);
-    msSound(r, before);
-    if (!wasStarted && msState.started) msTick();
-    msRender();
-    msResult(r);
-  });
-  $('#msBoard').addEventListener('contextmenu', (e) => {
-    const cell = e.target.closest('.ms-cell');
-    if (!cell || !msState) return;
-    e.preventDefault();
-    if (msState.lost || msState.won) return;
-    const fi = Number(cell.dataset.i);
-    if (W98.toggleFlag(msState, fi)) snd(msState.cells[fi].flag ? 'flag' : 'unflag');
-    msRender();
-  });
-  $('#msBoard').addEventListener('dblclick', (e) => {
-    const cell = e.target.closest('.ms-cell');
-    if (!cell || !msState) return;
-    const before = msOpenCount(), r = W98.chord(msState, Number(cell.dataset.i));
-    if (r.changed) { msSound(r, before); msRender(); msResult(r); }
-  });
-  $('#msFace').addEventListener('click', () => { snd('click'); msReset(); });
-  $('#msFlag').addEventListener('click', () => {
-    msFlagMode = !msFlagMode;
-    $('#msFlag').setAttribute('aria-pressed', String(msFlagMode));
-    $('#msFlag').textContent = 'Flag mode: ' + (msFlagMode ? 'on' : 'off');
-  });
 
   /* ---- Solitaire ---- */
   const SUIT_CHAR = ['♠', '♥', '♦', '♣'];
@@ -791,14 +785,14 @@ window.RoomSound = RoomSound;
     solRender();
   });
 
-  /* deep links for testing: #desk, #desk-mines, #desk-sol, #desk-about, #desk-wizard */
+  /* deep links for testing: #desk, #desk-mines, #desk-sol, #desk-about, #desk-wizard.
+     A registry app answers #desk-<deepLink>; the rest fall back to legacy windows. */
   if (location.hash.startsWith('#desk')) {
     setTimeout(() => {
       openDesk();
-      if (location.hash.includes('mines')) openWin('mines');
-      else if (location.hash.includes('sol')) openWin('solitaire');
-      else if (location.hash.includes('about')) openWin('about');
-      if (location.hash.includes('wizard')) summonWizard();
+      const slug = location.hash.replace(/^#desk-?/, '');
+      if (slug === 'wizard') summonWizard();
+      else if (slug) apps.openApp(slug);
     }, 140);
   }
   document.querySelectorAll('.hot').forEach((el) => {

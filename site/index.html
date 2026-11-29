@@ -278,6 +278,7 @@ body {
 .print { position: relative; width: 88%; padding: 0; background: none; border: 0; perspective: 1400px; cursor: inherit; pointer-events: auto; }
 .print.rot-l { transform: rotate(-.8deg); }
 .print.rot-r { transform: rotate(.9deg); }
+.print.flat { aspect-ratio: 4 / 3; perspective: none; pointer-events: none; }
 .print-inner { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.3,1.1,.4,1); }
 .print.flipped .print-inner { transform: rotateY(180deg); }
 .print-face, .print-back { position: absolute; inset: 0; display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 3px; }
@@ -2762,6 +2763,19 @@ body {
   }
   let albumItems = null, albumError = false, albumLoading = null;
   let albumPage = 0, albumOpened = false, albumFlipping = false, albumFlipTimer = null, albumOpenTimer = null;
+  const albumPreloaded = new Set();
+  function preloadImage(src) {
+    if (!src || albumPreloaded.has(src)) return;
+    albumPreloaded.add(src);
+    const img = new Image(); img.decoding = 'async'; img.src = src;
+  }
+  function preloadPhoto(rec) { preloadImage(ALBUM.photoUrl(rec)); }
+  function preloadAlbumAssets() {
+    preloadImage('room/book-open.webp');
+    preloadImage('room/book-cover.webp');
+    preloadImage('room/book-page-l.webp');
+    preloadImage('room/book-page-r.webp');
+  }
 
   async function loadPhotos() {
     if (albumItems) return albumItems;
@@ -2779,7 +2793,7 @@ body {
     return albumLoading;
   }
 
-  function printNode(rec, index, side, decorative) {
+  function printNode(rec, index, side) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'print ' + (side === 'l' ? 'rot-l' : 'rot-r');
     b.setAttribute('aria-pressed', 'false');
@@ -2801,12 +2815,28 @@ body {
     const hint = document.createElement('span'); hint.className = 'print-flip'; hint.textContent = 'flip back';
     back.append(note, meta, hint);
     inner.append(front, back); b.append(inner);
-    if (decorative) { b.disabled = true; b.tabIndex = -1; }
-    else b.addEventListener('click', () => {
+    b.addEventListener('click', () => {
       const on = b.classList.toggle('flipped');
       b.setAttribute('aria-pressed', String(on));
       window.RoomSound && window.RoomSound.play('page');
     });
+    return b;
+  }
+
+  /* A print for the turning sheet: flat, so it lies on the page instead of
+     carrying its own 3D perspective into the turn. */
+  function flatPrintNode(rec, index, side) {
+    const b = document.createElement('span');
+    b.className = 'print flat rot-' + side;
+    b.setAttribute('aria-hidden', 'true');
+    const face = document.createElement('span'); face.className = 'print-face';
+    const src = ALBUM.photoUrl(rec);
+    if (src) {
+      const img = document.createElement('img');
+      img.src = src; img.alt = ALBUM.altText(rec, index); img.decoding = 'async';
+      face.append(img);
+    }
+    b.append(face);
     return b;
   }
 
@@ -2830,6 +2860,11 @@ body {
       : albumItems ? 'No prints in the book yet — the darkroom is still warming up.'
       : 'Opening the book…';
     $('#albumStatus').classList.toggle('empty', !n && !albumError && !!albumItems);
+    // have the next spread decoded before anyone can turn to it
+    if (n) {
+      const ahead = albumPage + 1;
+      if (ahead < ALBUM.spreadCount(n)) ALBUM.spreadAt(albumItems, ahead).forEach(preloadPhoto);
+    }
   }
 
   function flipTo(delta) {
@@ -2865,8 +2900,8 @@ body {
     front.style.backgroundImage = `url(room/book-page-${srcSide}.webp)`;
     const back = document.createElement('div'); back.className = 'flip-face flip-back';
     back.style.backgroundImage = `url(room/book-page-${backSide}.webp)`;
-    if (frontRec) front.append(printNode(frontRec, albumPage * 2 + (forward ? 1 : 0), srcSide, true));
-    if (backRec) back.append(printNode(backRec, next * 2 + (forward ? 0 : 1), backSide, true));
+    if (frontRec) front.append(flatPrintNode(frontRec, albumPage * 2 + (forward ? 1 : 0), srcSide));
+    if (backRec) back.append(flatPrintNode(backRec, next * 2 + (forward ? 0 : 1), backSide));
     flip.append(front, back);
     void flip.offsetWidth;
     flip.style.transition = 'transform .68s cubic-bezier(.3,.7,.25,1)';
@@ -2895,6 +2930,7 @@ body {
   async function openAlbum() {
     hideTip(); lastFocus = document.activeElement;
     $('#albumOv').hidden = false; resetAlbumView();
+    preloadAlbumAssets();
     $('#albumClose').focus({ preventScroll: true });
     await loadPhotos();
     if ($('#albumOv').hidden) return;    // closed again before the prints arrived

@@ -46,7 +46,7 @@ args=(
   --name "$NAME" --restart unless-stopped --network "$NETWORK"
   --add-host pocketbase:host-gateway --add-host deploy-hook:host-gateway
   --label "caddy=http://$slug.gabrielciolac.com"
-  --label 'caddy.reverse_proxy={{upstreams 80}}'
+  --label "caddy.reverse_proxy=http://$NAME:80"
   --label 'caddy.header.X-Robots-Tag=noindex'
 )
 # The weather file the room's window uses, if the site app's mount exists.

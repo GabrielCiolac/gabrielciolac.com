@@ -1,8 +1,8 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const L = require('../site/room/logic.js');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import * as L from '../src/scripts/logic.js';
 const near = (a, b, e = 1e-9) => Math.abs(a - b) < e;
 
 test('globePoint: the centre longitude faces the viewer', () => {
@@ -30,7 +30,7 @@ test('spinTarget takes the short way round', () => {
 });
 
 test('the land outline ships with the site and is a valid path', () => {
-  const d = fs.readFileSync(path.join(__dirname, '..', 'site', 'room', 'world-land.svgpath'), 'utf8');
+  const d = fs.readFileSync(path.join(import.meta.dirname, '..', 'public', 'room', 'world-land.svgpath'), 'utf8');
   assert.match(d, /^M[\d.]+ [\d.]+ L/);
   assert.ok((d.match(/M/g) || []).length > 50);
 });

@@ -1,6 +1,6 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const L = require('../site/room/logic.js');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as L from '../src/scripts/logic.js';
 
 const SUNRISE = 7 * 60 + 15, SUNSET = 16 * 60 + 45; // a late-November Toronto day
 

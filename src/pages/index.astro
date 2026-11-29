@@ -1,0 +1,662 @@
+---
+import '../styles/room.css';
+---
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabriel Ciolac</title>
+<meta name="description" content="Gabriel Ciolac's room on the internet. Click around: the computer has my GitHub, LinkedIn, Minesweeper and Solitaire, and Muscles the cat is somewhere around.">
+<meta property="og:title" content="Gabriel Ciolac">
+<meta property="og:description" content="Come in and click around.">
+<meta property="og:image" content="https://gabrielciolac.com/room/og.jpg">
+<meta property="og:url" content="https://gabrielciolac.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ffc24d' stroke='%231b0f24' stroke-width='3'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Arial' font-weight='700' font-size='16' fill='%231b0f24'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Andika:wght@400;700&family=Oswald:wght@400;600&family=Playfair+Display:wght@900&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="alternate" type="application/rss+xml" title="Thinking Outside My Room" href="/feed.xml">
+</head>
+<body>
+<div class="wrap">
+  <h1 class="marquee">Gabriel's Room</h1>
+  <div class="bezel">
+  <div class="stage" id="stage">
+    <div class="pan" id="pan">
+<svg id="room" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="A hand-painted cartoon bedroom at night with a crooked door, a pile of newspapers, a hall table with mail, a small framed Taiga Nomad snowmobile plaque, a window over the Toronto skyline and CN Tower, a bookshelf, a desk with a glowing old computer, a fluffy grey cat somewhere in the room, and Gabriel standing on a round magenta rug.">
+  <defs>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+    <radialGradient id="gCrt"><stop offset="0" stop-color="#7cf2c4" stop-opacity=".8"/><stop offset="1" stop-color="#7cf2c4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gLamp"><stop offset="0" stop-color="#ffcf6a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/></radialGradient>
+    <mask id="gabeHide" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1536"><rect x="0" y="0" width="1024" height="1536" fill="#fff"/><image id="gabeHideImg" x="0" y="0" width="1" height="1"/></mask>
+    <radialGradient id="gFire"><stop offset="0" stop-color="#ff8a2a" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gCrtVignette" cx=".5" cy=".5" r=".7"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+    <mask id="mGlass" maskUnits="userSpaceOnUse" x="620" y="40" width="420" height="480"><image id="glassMaskImg" href="room/glass-mask.png" x="660" y="80" width="340" height="400"/></mask>
+    <clipPath id="clipWin"><path d="M757 112 Q830 92 895 97 Q960 100 985 110 L987 460 L680 452 Q676 400 690 340 Q705 270 735 225 Z"/></clipPath>
+    <filter id="cloudBlur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+    <clipPath id="clipGlobe"><circle cx="1208" cy="315" r="15.5"/></clipPath>
+    <radialGradient id="gGlobeShade" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0a0414" stop-opacity=".6"/></radialGradient>
+    <clipPath id="clipGlass"><path d="M690 100 Q830 60 985 98 L985 470 L680 470 Z"/></clipPath>
+  </defs>
+
+  <g id="rooms">
+    <image id="room-night" class="room" data-phase="night" href="room/room-night.webp" x="0" y="0" width="1536" height="1024"/>
+    <image id="room-dawn" class="room" data-phase="dawn" data-src="room/room-dawn.webp" x="0" y="0" width="1536" height="1024" opacity="0"/>
+    <image id="room-day" class="room" data-phase="day" data-src="room/room-day.webp" x="0" y="0" width="1536" height="1024" opacity="0"/>
+    <image id="room-dusk" class="room" data-phase="dusk" data-src="room/room-dusk.webp" x="0" y="0" width="1536" height="1024" opacity="0"/>
+  </g>
+
+  <!-- empty sill under the plant, one per time of day; shown when the plant isn't in its painted state -->
+  <g id="sillPatch" style="display:none">
+    <image class="room" data-phase="night" href="room/sill-night.webp" x="825" y="314.8" width="166.2" height="200.8"/>
+    <image class="room" data-phase="dawn" data-src="room/sill-dawn.webp" x="825" y="314.8" width="166.2" height="200.8" opacity="0"/>
+    <image class="room" data-phase="day" data-src="room/sill-day.webp" x="825" y="314.8" width="166.2" height="200.8" opacity="0"/>
+    <image class="room" data-phase="dusk" data-src="room/sill-dusk.webp" x="825" y="314.8" width="166.2" height="200.8" opacity="0"/>
+  </g>
+
+  <!-- live Toronto weather, inside the window glass only -->
+  <g id="wx" mask="url(#mGlass)" style="pointer-events:none">
+    <rect id="wxTint" x="664" y="86" width="332" height="388" fill="#7c86a0" opacity="0"/>
+    <g id="wxClouds" opacity="0" filter="url(#cloudBlur)">
+      <g class="drift"><ellipse cx="780" cy="130" rx="150" ry="34" fill="#b9c0d0"/></g>
+      <g class="drift d2"><ellipse cx="900" cy="190" rx="170" ry="30" fill="#a9b1c4"/></g>
+      <g class="drift d3"><ellipse cx="740" cy="250" rx="130" ry="26" fill="#c3c9d6"/></g>
+      <g class="drift d2"><ellipse cx="960" cy="110" rx="120" ry="26" fill="#cfd4df"/></g>
+    </g>
+    <rect id="wxFog" x="664" y="86" width="332" height="388" fill="#dfe3ea" opacity="0"/>
+    <g id="wxRain" stroke="#cfe0f5" stroke-width="1.6" stroke-linecap="round" opacity=".75" style="display:none"></g>
+    <g id="wxSnow" fill="#ffffff" style="display:none"></g>
+    <rect id="wxFlash" x="664" y="86" width="332" height="388" fill="#f4f6ff" opacity="0"/>
+  </g>
+
+  <!-- ambient life on the painting -->
+  <g class="twinkle" mask="url(#mGlass)" fill="#fff8d6">
+    <circle cx="742" cy="140" r="2.2"/><circle cx="790" cy="118" r="1.8"/><circle cx="872" cy="150" r="2.4"/><circle cx="960" cy="200" r="1.8"/>
+    <circle cx="890" cy="214" r="1.6"/><circle cx="760" cy="230" r="2"/><circle cx="970" cy="130" r="1.6"/>
+  </g>
+  <g style="mix-blend-mode:screen; pointer-events:none">
+    <ellipse class="lampPulse" cx="1380" cy="420" rx="230" ry="190" fill="url(#gLamp)"/>
+    <ellipse class="flick" cx="1330" cy="545" rx="150" ry="110" fill="url(#gCrt)"/>
+  </g>
+
+  <!-- painted-in hotspots: the cursor changes over them, as in the old games -->
+  <g id="hot-frames" class="hot" tabindex="0" role="button" aria-label="Framed photographs: open Gabriel's photo book" data-label="Look at the photographs">
+    <path class="hit" pointer-events="all" d="M414 118 L548 126 L586 266 L580 384 L462 372 L466 250 L412 244 Z"/>
+  </g>
+  <!-- snow day: a crackling fireplace on the old CRT (drawn in a flat 126x110 box, mapped onto the tilted glass) -->
+  <clipPath id="clipCrt"><path d="M1288 470 L1415 505 L1401 624 L1271 585 Z"/></clipPath>
+  <g id="crtFire" clip-path="url(#clipCrt)" style="pointer-events:none; display:none">
+    <g transform="matrix(1 0.2778 -0.1273 1 1288 471)">
+      <rect x="-12" y="-4" width="150" height="120" fill="#0d0503"/>
+      <!-- brick surround -->
+      <g fill="#7a2e1f" stroke="#2a0d07" stroke-width="1.2">
+        <rect x="-4" y="0" width="22" height="9"/><rect x="18" y="0" width="22" height="9"/><rect x="40" y="0" width="22" height="9"/><rect x="62" y="0" width="22" height="9"/><rect x="84" y="0" width="22" height="9"/><rect x="106" y="0" width="24" height="9"/>
+        <rect x="-4" y="9" width="14" height="9"/><rect x="116" y="9" width="14" height="9"/><rect x="-4" y="18" width="10" height="9"/><rect x="120" y="18" width="10" height="9"/>
+        <rect x="-4" y="27" width="14" height="9"/><rect x="116" y="27" width="14" height="9"/><rect x="-4" y="36" width="10" height="9"/><rect x="120" y="36" width="10" height="9"/>
+        <rect x="-4" y="45" width="14" height="9"/><rect x="116" y="45" width="14" height="9"/><rect x="-4" y="54" width="10" height="9"/><rect x="120" y="54" width="10" height="9"/>
+        <rect x="-4" y="63" width="14" height="9"/><rect x="116" y="63" width="14" height="9"/><rect x="-4" y="72" width="10" height="9"/><rect x="120" y="72" width="10" height="9"/>
+        <rect x="-4" y="81" width="14" height="9"/><rect x="116" y="81" width="14" height="9"/><rect x="-4" y="90" width="10" height="9"/><rect x="120" y="90" width="10" height="9"/>
+        <rect x="-4" y="99" width="134" height="12" fill="#5a2216"/>
+      </g>
+      <!-- warm glow on the back wall of the hearth -->
+      <ellipse class="fGlow" cx="63" cy="82" rx="52" ry="34" fill="#ff7a1a" opacity=".35" filter="url(#soft)"/>
+      <!-- flames, back to front -->
+      <g class="flames">
+        <path class="fl f1" d="M30 96 Q26 70 40 58 Q38 74 48 66 Q50 50 62 38 Q62 58 74 52 Q86 64 82 78 Q94 70 92 56 Q104 74 98 96 Z" fill="#c2261a" stroke="#2a0d07" stroke-width="1.6" stroke-linejoin="round"/>
+        <path class="fl f2" d="M38 96 Q36 78 46 70 Q46 80 54 76 Q56 62 64 54 Q66 68 74 64 Q84 74 80 84 Q88 80 88 72 Q96 84 90 96 Z" fill="#ff7a1a" stroke="#2a0d07" stroke-width="1.4" stroke-linejoin="round"/>
+        <path class="fl f3" d="M48 96 Q46 84 54 80 Q56 86 60 82 Q62 72 66 68 Q70 78 74 76 Q80 84 78 96 Z" fill="#ffd24d"/>
+        <path class="fl f4" d="M56 96 Q56 88 60 86 Q62 90 66 84 Q70 90 70 96 Z" fill="#fff3b0"/>
+      </g>
+      <!-- logs -->
+      <g stroke="#2a0d07" stroke-width="1.6">
+        <path d="M22 100 L96 88 L100 96 L26 108 Z" fill="#6b3a1f"/><ellipse cx="98" cy="92" rx="4" ry="5" fill="#b8763f"/>
+        <path d="M30 88 L104 102 L100 110 L26 96 Z" fill="#5a2f17"/><ellipse cx="28" cy="92" rx="4" ry="5" fill="#a8683a"/>
+      </g>
+      <ellipse class="embers" cx="63" cy="100" rx="34" ry="5" fill="#ff5a1a" opacity=".8" filter="url(#soft)"/>
+      <!-- sparks drifting up -->
+      <g fill="#ffd24d"><circle class="spark s1" cx="52" cy="70" r="1.3"/><circle class="spark s2" cx="68" cy="64" r="1.1"/><circle class="spark s3" cx="76" cy="72" r="1.4"/><circle class="spark s4" cx="60" cy="76" r="1"/></g>
+      <!-- the CRT: scanlines and a little curvature shading -->
+      <g opacity=".22" stroke="#000" stroke-width="1"><path d="M-12 3 H140 M-12 7 H140 M-12 11 H140 M-12 15 H140 M-12 19 H140 M-12 23 H140 M-12 27 H140 M-12 31 H140 M-12 35 H140 M-12 39 H140 M-12 43 H140 M-12 47 H140 M-12 51 H140 M-12 55 H140 M-12 59 H140 M-12 63 H140 M-12 67 H140 M-12 71 H140 M-12 75 H140 M-12 79 H140 M-12 83 H140 M-12 87 H140 M-12 91 H140 M-12 95 H140 M-12 99 H140 M-12 103 H140 M-12 107 H140"/></g>
+      <rect x="-12" y="-4" width="150" height="120" fill="url(#gCrtVignette)"/>
+    </g>
+  </g>
+
+  <g id="hot-pc" class="hot" tabindex="0" role="button" aria-label="Computer: open Gabriel's GitHub and LinkedIn" data-label="Boot up the computer">
+    <path class="hit" pointer-events="all" d="M1250 440 Q1380 420 1515 470 L1525 740 L1380 790 L1120 700 L1130 640 L1240 630 Z"/>
+  </g>
+  <g id="hot-album" class="hot" tabindex="0" role="button" aria-label="Photo book on the desk: flip through Gabriel's photographs" data-label="Flip through the photo book">
+    <path class="hit" pointer-events="all" d="M1222 280 L1312 278 L1300 368 L1214 362 Z"/>
+  </g>
+  <g id="hot-window" class="hot" tabindex="0" role="button" aria-label="Window over Toronto" data-label="Look out the window">
+    <path class="hit" pointer-events="all" d="M700 110 Q830 70 980 110 L975 360 L870 360 L860 460 L690 460 Z"/>
+  </g>
+
+  <!-- spinning globe: frames made from its own painted pixels -->
+  <g id="hot-globe" class="hot" tabindex="0" role="button" aria-label="Globe on the bookshelf: see the places Gabriel has been" data-label="See where I have been">
+    <rect class="hit" pointer-events="all" x="1184" y="288" width="50" height="74"/>
+    <svg x="1196" y="304" width="24" height="24" viewBox="0 0 24 24" overflow="hidden"><g id="globeStrip"><image href="room/globe-spin.webp" x="0" y="0" width="384" height="24"/></g></svg>
+  </g>
+
+  <!-- window thermometer: the painted tube is empty; the liquid is live -->
+  <g id="hot-thermo" class="hot" tabindex="0" role="button" aria-label="Window thermometer: Toronto temperature" data-label="Check the thermometer">
+    <rect class="hit" pointer-events="all" x="946" y="148" width="30" height="100"/>
+    <rect id="thermoLiquid" x="960" y="200" width="2.6" height="34" rx="1.3" fill="#d8322a"/>
+    <circle cx="960.6" cy="235.6" r="3.6" fill="#d8322a"/>
+    <circle cx="959.6" cy="234.4" r="1.1" fill="#ff9a8a"/>
+  </g>
+
+  <!-- still props are part of the painting: cursor + tooltip only -->
+  <g id="hot-plaque" class="hot" tabindex="0" role="button" aria-label="Taiga Nomad plaque" data-label="Look at the Taiga plaque">
+    <rect class="hit" pointer-events="all" x="388" y="290" width="72" height="82"/>
+  </g>
+  <g id="hot-news" class="hot" tabindex="0" role="button" aria-label="Newspapers: read Thinking Outside My Room, Gabriel's blog" data-label="Read the paper">
+    <path class="hit" pointer-events="all" d="M40 690 L240 660 L350 690 L372 760 L360 800 L230 880 L60 820 Z"/>
+  </g>
+  <g id="hot-mail" class="hot" tabindex="0" role="button" aria-label="Mail on the hall table: write Gabriel a letter" data-label="Write me a letter">
+    <path class="hit" pointer-events="all" d="M392 396 L510 392 L520 480 L560 500 L548 650 L370 650 L362 500 L392 480 Z"/>
+  </g>
+
+  <!-- the windowsill plant: painted state = "ok"; other states are layers over the empty sill -->
+  <g id="hot-plant" class="hot" tabindex="0" role="button" aria-label="The plant on the windowsill: water it" data-label="Water the plant">
+    <path class="hit" pointer-events="all" d="M842 332 L978 332 L982 500 L838 500 Z"/>
+    <g id="plantLayer" class="wig2">
+      <image data-stage="wilted" href="room/plant-wilted.webp" x="853" y="402.5" width="107.8" height="101.2" style="display:none"/>
+      <image data-stage="droopy" href="room/plant-droopy.webp" x="852" y="402.5" width="103.8" height="91.8" style="display:none"/>
+      <image data-stage="bloom" href="room/plant-bloom.webp" x="825" y="330.8" width="158" height="161" style="display:none"/>
+    </g>
+    <g id="can" style="display:none; pointer-events:none">
+      <g id="drops" fill="#9fd3ff" stroke="#1b0f24" stroke-width="1.2"></g>
+      <g id="canTilt"><image href="room/watering-can.webp" x="930" y="330" width="76" height="44"/></g>
+    </g>
+  </g>
+
+  <!-- holiday decorations: one group per holiday, shown by applyHoliday() -->
+  <clipPath id="clipBehindDesk"><path d="M0 0 H1536 V560 L1160 596 L1038 628 V1024 H0 Z"/></clipPath>
+  <g id="decor" clip-path="url(#clipBehindDesk)" style="pointer-events:none">
+    <g data-holiday="christmas" style="display:none"><image class="nightlit" href="room/xmas-tree.webp" x="915.6" y="338.6" width="194.1" height="376.6"/></g>
+    <g data-holiday="halloween" style="display:none"><image class="nightlit" href="room/decor-halloween.webp" x="881.2" y="380.8" width="313.7" height="281.6"/></g>
+    <g data-holiday="newyear" style="display:none"><image class="nightlit" href="room/decor-newyear.webp" x="957.4" y="346.0" width="182.8" height="360.9"/></g>
+    <g data-holiday="easter" style="display:none"><image class="nightlit" href="room/decor-easter.webp" x="941.4" y="484.7" width="182.4" height="162.5"/></g>
+    <g data-holiday="thanksgiving" style="display:none"><image class="nightlit" href="room/decor-thanksgiving.webp" x="863.3" y="345.2" width="271.9" height="320.7"/></g>
+    <g data-holiday="birthday" style="display:none"><image class="nightlit" href="room/decor-birthday.webp" x="958.2" y="352.3" width="172.3" height="348.0"/></g>
+    <g data-holiday="canada" style="display:none"><image class="nightlit" href="room/decor-canada.webp" x="644.7" y="37.2" width="368.4" height="104.7"/></g>
+    <g data-holiday="stjean" style="display:none"><image class="nightlit" href="room/decor-stjean.webp" x="690.0" y="42" width="340.6" height="79.3"/></g>
+  </g>
+
+  <!-- Christmas lights: swags on the curtain rod and over the door; click to switch on/off -->
+  <g id="hot-lights" class="hot" tabindex="0" role="button" aria-label="Christmas lights: switch them off" data-label="Switch the lights off" style="display:none">
+    <g id="lightsHit" fill="none" stroke="transparent" stroke-width="22" pointer-events="stroke"></g>
+    <g id="lightsWire" fill="none" stroke="#1d2a1a" stroke-width="2.2" stroke-linecap="round"></g>
+    <g id="lightsGlow" filter="url(#soft)" style="mix-blend-mode:screen"></g>
+    <g id="lightsBulbs"></g>
+  </g>
+
+  <!-- the guestbook on its lectern by the door -->
+  <g id="hot-guestbook" class="hot" tabindex="0" role="button" aria-label="Guestbook on a lectern by the door: read it and sign it" data-label="Sign the guestbook">
+    <path class="hit" pointer-events="all" d="M292 474 L384 474 L384 560 L360 562 L368 650 L300 650 L310 562 L290 560 Z"/>
+    <image class="nightlit" href="room/guestbook.webp" x="289" y="472.4" width="96.4" height="177.8"/>
+  </g>
+
+  <!-- Muscles wanders: one spot is shown at a time (sill = her own layers over the empty sill) -->
+  <g id="hot-cat" class="hot" tabindex="0" role="button" aria-label="Muscles the cat, asleep on the windowsill" data-label="Pet Muscles">
+    <g class="spot" data-spot="sill">
+      <path class="hit" pointer-events="all" d="M664 420 Q740 360 866 392 L866 490 L664 490 Z"/>
+      <g class="breathe" id="catSleep"><image href="room/cat-sleep.webp" x="664" y="374" width="202" height="116"/></g>
+      <g id="catAwake" style="display:none"><image href="room/cat-awake.webp" x="664" y="375" width="210" height="115"/></g>
+      <g class="zzz" id="zzz" font-family="Chewy, cursive" fill="#fff1d6" stroke="#1b0f24" stroke-width="3" paint-order="stroke">
+        <text x="852" y="388" font-size="20">z</text><text x="866" y="368" font-size="26">z</text><text x="882" y="344" font-size="32">Z</text>
+      </g>
+    </g>
+    <g class="spot" data-spot="tree" style="display:none">
+      <ellipse class="hit" pointer-events="all" cx="929" cy="660" rx="80" ry="50"/>
+      <g class="breathe"><image href="room/cat-xmas-tree.webp" x="837.1" y="601.5" width="184" height="118"/></g>
+    </g>
+    <g class="spot" data-spot="rug" style="display:none">
+      <ellipse class="hit" pointer-events="all" cx="928" cy="756" rx="73" ry="95"/>
+      <ellipse cx="930" cy="862" rx="96" ry="12" fill="#12061c" opacity=".45" filter="url(#soft)"/>
+      <g class="breathe"><image href="room/cat-rug.webp" x="841.2" y="642.5" width="174" height="227"/></g>
+    </g>
+    <g class="spot" data-spot="papers" style="display:none">
+      <ellipse class="hit" pointer-events="all" cx="202" cy="664" rx="116" ry="83"/>
+      <ellipse cx="205" cy="700" rx="120" ry="10" fill="#12061c" opacity=".45" filter="url(#soft)"/>
+      <g class="breathe"><image href="room/cat-papers.webp" x="63.5" y="564.5" width="276" height="198"/></g>
+    </g>
+    <g class="spot" data-spot="keys" style="display:none">
+      <ellipse class="hit" pointer-events="all" cx="1250" cy="672" rx="113" ry="87"/>
+      <ellipse cx="1250" cy="770" rx="110" ry="10" fill="#12061c" opacity=".45" filter="url(#soft)"/>
+      <g class="breathe"><image href="room/cat-keys.webp" x="1115.5" y="569.0" width="268" height="207"/></g>
+    </g>
+    <g class="spot" data-spot="door" style="display:none">
+      <ellipse class="hit" pointer-events="all" cx="357" cy="584" rx="72" ry="84"/>
+      <ellipse cx="360" cy="682" rx="80" ry="10" fill="#12061c" opacity=".45" filter="url(#soft)"/>
+      <g class="breathe"><image href="room/cat-door.webp" x="271.2" y="483.8" width="171" height="201"/></g>
+    </g>
+  </g>
+
+  <!-- Gabriel: a 90s cel cut-out puppet (two drawn frames + a wrist that waves) -->
+  <ellipse cx="612" cy="900" rx="104" ry="14" fill="#12061c" opacity=".5" filter="url(#soft)" style="pointer-events:none"/>
+  <g id="hot-me" class="hot" tabindex="0" role="button" aria-label="Gabriel: say hi" data-label="Say hi to Gabriel">
+    <g transform="translate(442.7 420.5) scale(.321)">
+      <path class="hit" pointer-events="all" d="M230 40 L700 40 L720 640 L790 380 L950 380 L960 700 L800 900 L830 1500 L190 1500 L150 1100 L170 700 L250 640 Z"/>
+      <g class="breathe2">
+        <g id="meRest" class="headMask"><image href="room/gabe-rest.webp?v=cel1" x="177" y="42" width="762" height="1464"/></g>
+        <g id="meWave" style="display:none">
+          <g id="meHand"><image href="room/gabe-hand.webp?v=cel1" x="752" y="381" width="192" height="275"/></g>
+          <image class="headMask" href="room/gabe-wave.webp?v=cel1" x="177" y="42" width="762" height="1464"/>
+        </g>
+        <g id="gabeHat" style="display:none"><image id="gabeHatImg" x="0" y="0" width="1" height="1"/></g>
+        <g id="lids" style="display:none" fill="#fde9b5" stroke="#1b0f24" stroke-width="7" stroke-linecap="round">
+          <ellipse cx="474" cy="397" rx="37" ry="58"/><ellipse cx="547" cy="391" rx="45" ry="64"/>
+          <path d="M440 402 Q474 418 508 402 M505 396 Q547 414 590 396" fill="none"/>
+        </g>
+        <ellipse id="mouth" cx="548" cy="522" rx="34" ry="0" transform="rotate(-22 548 522)" fill="#7a2233" stroke="#1b0f24" stroke-width="7" style="display:none"/>
+      </g>
+    </g>
+  </g>
+</svg>
+    </div>
+    <div class="balloon" id="balloon"></div>
+    <div class="tip" id="tip"></div>
+    <div class="outside" id="outside" hidden role="dialog" aria-modal="true" aria-label="Gabriel kicked you out of his room">
+      <svg class="door" id="outDoor" viewBox="-2 22 400 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs><clipPath id="doorClip"><path d="M98 70 L240 50 L356 54 L346 120 L334 260 L318 450 L302 636 L56 636 L58 400 L82 200 Z"/></clipPath></defs>
+        <path d="M60 636 L300 636 L380 662 L-10 662 Z" fill="#000" opacity=".35"/>
+        <image id="outImg" x="0" y="0" width="1536" height="1024" clip-path="url(#doorClip)"/>
+      </svg>
+      <div class="muffle" id="muffle" aria-live="polite"></div>
+      <div class="sign" id="outSign"><b id="signBig">GO AWAY</b><span id="signSmall">back in 1:00</span></div>
+      <div class="acts">
+        <button type="button" id="knock">Knock</button>
+        <button type="button" id="openDoor" hidden>Open the door</button>
+      </div>
+    </div>
+    <div class="mapov" id="mapOv" hidden role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+      <div class="mapcard">
+        <div class="map-head"><h2 id="mapTitle">Places I&rsquo;ve Been</h2><button class="map-x" id="mapClose" type="button" aria-label="Close the map">&times;</button></div>
+        <div class="globe-stage">
+          <button class="spin-btn" id="spinLeft" type="button" aria-label="Spin the globe west">&#9664;</button>
+          <div class="globe-wrap" id="globeWrap">
+            <svg class="globe-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.2" fill="none" stroke="#b8862f" stroke-width="2.6"/><circle cx="50" cy="50" r="48.2" fill="none" stroke="#3a2416" stroke-width=".7" stroke-dasharray="1 2.2"/></svg>
+            <canvas id="globe" width="440" height="440" role="img" aria-label="A spinning globe with pins on the places Gabriel has been"></canvas>
+            <div class="globe-pins" id="globePins"></div>
+            <div class="pincard" id="pinCard" hidden><b id="pinName"></b><span id="pinWhen"></span><p id="pinNote"></p></div>
+          </div>
+          <button class="spin-btn" id="spinRight" type="button" aria-label="Spin the globe east">&#9654;</button>
+        </div>
+        <div class="globe-stand" aria-hidden="true"></div>
+        <div class="place-chips" id="placeChips" aria-label="Places"></div>
+        <p class="map-foot" id="mapFoot"></p>
+      </div>
+    </div>
+    <div class="gbov" id="gbOv" hidden role="dialog" aria-modal="true" aria-labelledby="gbTitle">
+      <div class="gbook">
+        <button class="map-x gb-x" id="gbClose" type="button" aria-label="Close the guestbook">&times;</button>
+        <section class="gb-page gb-left" aria-labelledby="gbTitle">
+          <h2 id="gbTitle">Signatures</h2>
+          <div class="gb-list" id="gbList" aria-live="polite"></div>
+          <div class="gb-nav"><button type="button" id="gbPrev" aria-label="Previous page">&#9664;</button><span id="gbPageNo"></span><button type="button" id="gbNext" aria-label="Next page">&#9654;</button></div>
+        </section>
+        <section class="gb-page gb-right" aria-labelledby="gbSignTitle">
+          <h2 id="gbSignTitle">Sign the book</h2>
+          <form id="gbForm" autocomplete="off">
+            <div class="gb-tools" role="toolbar" aria-label="Drawing tools">
+              <div class="gb-row" id="gbToolBtns">
+                <button type="button" data-tool="pencil" aria-pressed="true" title="Pencil">&#9998;</button>
+                <button type="button" data-tool="marker" aria-pressed="false" title="Marker">&#9673;</button>
+                <button type="button" data-tool="crayon" aria-pressed="false" title="Crayon">&#9617;</button>
+                <button type="button" data-tool="spray" aria-pressed="false" title="Spray paint">&#8756;</button>
+                <button type="button" data-tool="eraser" aria-pressed="false" title="Eraser">&#9003;</button>
+                <button type="button" data-tool="stamp" aria-pressed="false" title="Stamps">&#9733;</button>
+                <span class="gb-sep"></span>
+                <button type="button" id="gbUndo" title="Undo">&#8630;</button>
+                <button type="button" id="gbClear" title="Clear the page">&#10007;</button>
+              </div>
+              <div class="gb-row" id="gbStamps" hidden></div>
+              <div class="gb-row" id="gbColors"></div>
+              <div class="gb-row gb-sizes" id="gbSizes"><button type="button" data-size="1" aria-label="Thin">&middot;</button><button type="button" data-size="2" aria-pressed="true" aria-label="Medium">&bull;</button><button type="button" data-size="3" aria-label="Thick">&#9679;</button></div>
+            </div>
+            <canvas id="gbCanvas" width="720" height="440" aria-label="Drawing area: make your mark"></canvas>
+            <label class="gb-field">Your name <input id="gbName" name="name" maxlength="40" required></label>
+            <label class="gb-field">A note <span>(optional)</span> <textarea id="gbMsg" name="message" maxlength="280" rows="2"></textarea></label>
+            <label class="gb-hp" aria-hidden="true">Website <input id="gbWebsite" name="website" tabindex="-1"></label>
+            <div class="gb-submit"><button type="submit" id="gbSend">Sign it</button><span id="gbStatus" role="status"></span></div>
+          </form>
+        </section>
+      </div>
+    </div>
+    <div class="courier-ov" id="courierOv" hidden role="dialog" aria-modal="true" aria-labelledby="courierMast">
+      <article class="paper" id="paper">
+        <button class="map-x paper-x" id="courierClose" type="button" aria-label="Put the paper down">&times;</button>
+        <header class="mast">
+          <div class="mast-ears"><span id="paperIssue"></span><span>Toronto</span></div>
+          <h2 id="courierMast">Thinking Outside My Room</h2>
+          <div class="mast-rule"><span id="paperDate"></span><span>Price: your time</span><a href="/feed.xml" class="rss" target="_blank" rel="noopener" title="Subscribe with RSS"><svg viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3" fill="#f26522"/><circle cx="4.5" cy="11.5" r="1.6" fill="#fff"/><path d="M3 7.2a5.8 5.8 0 0 1 5.8 5.8M3 3.6a9.4 9.4 0 0 1 9.4 9.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>RSS</a></div>
+        </header>
+        <div class="paper-main">
+          <div class="story" id="story" aria-live="polite"></div>
+          <aside class="back" aria-label="Back issues"><h3>Back issues</h3><ol id="backIssues"></ol></aside>
+        </div>
+      </article>
+    </div>
+    <div class="albumov" id="albumOv" hidden role="dialog" aria-modal="true" aria-labelledby="albumTitle">
+      <button class="map-x album-x" id="albumClose" type="button" aria-label="Close the photo book">&times;</button>
+      <div class="photobook" id="albumBook">
+        <h2 class="album-title" id="albumTitle">Photographs</h2>
+        <div class="book-stage" id="albumStage">
+          <div class="book-spread" id="bookSpread">
+            <div class="book-open-stage" id="bookOpen">
+              <img class="book-art" src="room/book-open.webp" alt="An open photograph album on a wooden desk, painted in the room's style">
+              <div class="book-page" id="bookPageL"></div>
+              <div class="book-page" id="bookPageR"></div>
+              <div class="page-flip" id="bookFlip" hidden></div>
+            </div>
+            <div class="book-cover-stage" id="bookCover">
+              <button class="cover-btn" id="albumOpen" type="button" aria-label="Open the photo album">
+                <img class="book-cover-img" src="room/book-cover.webp" alt="">
+                <span class="cover-mono" aria-hidden="true"><svg viewBox="0 0 928 876"><text x="472" y="327" text-anchor="middle" dominant-baseline="central" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="76" fill="#3a2416" opacity=".45" transform="translate(1.6 1.6) rotate(-2 472 327)">GC</text><text x="472" y="327" text-anchor="middle" dominant-baseline="central" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="76" fill="#c9a24a" opacity=".9" transform="rotate(-2 472 327)">GC</text></svg></span>
+              </button>
+              <p class="cover-hint">Click the album to open it</p>
+            </div>
+          </div>
+        </div>
+        <div class="album-nav" id="albumNav" hidden>
+          <button type="button" id="albumPrev" aria-label="Previous page">&#9664;</button>
+          <span id="albumPageNo" aria-live="polite"></span>
+          <button type="button" id="albumNext" aria-label="Next page">&#9654;</button>
+        </div>
+        <p class="album-status" id="albumStatus" role="status"></p>
+      </div>
+    </div>
+    <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Taiga Nomad plaque, close-up">
+      <div class="plaque" id="plaqueCard">
+        <span class="side l">Taiga Motors Inc.</span>
+        <div class="mid">
+          <div class="logo"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M15 2 L28 24 H2 Z" fill="none" stroke="#1d1d1f" stroke-width="2"/><path d="M6 20 Q15 9 24 20" fill="none" stroke="#1d1d1f" stroke-width="2"/></svg>TAIGA</div>
+          <div class="name">NOMAD<sup>TM</sup></div>
+          <img src="room/snowmobile.webp" alt="Ink sketch of the Taiga Nomad electric snowmobile">
+          <div class="sn"><span>SN #013</span><span>03 / 18 / 22</span></div>
+          <div class="line">Fier de faire partie de la réalisation de la première motoneige électrique de production.<br>Proud to be part of the realization of the first production electric snowmobile.</div>
+        </div>
+        <span class="side">Moteurs Taiga Inc.</span>
+      </div>
+      <div class="lb-hint">Click anywhere to put it back</div>
+    </div>
+    <div class="desk-ov" id="deskOv" hidden role="dialog" aria-modal="true" aria-label="Gabriel's computer, running GabeOS 98">
+      <div class="crt">
+        <div class="screen">
+          <div class="boot" id="boot" hidden aria-live="polite">
+            <pre class="bios" id="bios"></pre>
+            <div class="splash" id="splash" hidden>
+              <div class="splash-logo" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#ffc24d" stroke="#1b0f24" stroke-width="5"/><path d="M44 22 Q39.5 16 32 16 Q18 16 18 32 Q18 48 32 48 Q44 48 45 35 L33 35" fill="none" stroke="#1b0f24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <div class="splash-word">GabeOS<b>98</b></div>
+              <div class="splash-tag">Starting up&hellip;</div>
+              <div class="splash-bar" aria-hidden="true"><i></i></div>
+              <div class="splash-skip">click or press any key to skip</div>
+            </div>
+          </div>
+          <div class="w98" id="w98">
+            <div class="w98-desktop" id="w98Desktop">
+
+              <div class="w98-icons" aria-label="Desktop shortcuts">
+                <button class="wicon" type="button" data-open="computer">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="26" height="18" rx="2" fill="#d9d9d9" stroke="#000"/><rect x="6" y="7" width="20" height="12" fill="#008080" stroke="#000"/><path d="M13 9h6v2h-6z" fill="#7cf2c4"/><path d="M2 23h28v4H2z" fill="#c8c8c8" stroke="#000"/><path d="M12 24h8v1.5h-8z" fill="#555"/></svg>
+                  <span>My Computer</span>
+                </button>
+                <button class="wicon" type="button" data-open="mines">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" fill="#c0c0c0" stroke="#000" stroke-width="1.5"/><rect x="3" y="3" width="26" height="3" fill="#fff"/><rect x="3" y="3" width="3" height="26" fill="#fff"/><rect x="3" y="26" width="26" height="3" fill="#808080"/><rect x="26" y="3" width="3" height="26" fill="#808080"/><path d="M16 8v18M7 17h18M10 11l12 12M22 11L10 23" stroke="#000" stroke-width="2"/><circle cx="16" cy="17" r="6" fill="#000"/><rect x="14" y="15" width="3" height="3" fill="#fff"/></svg>
+                  <span>Minesweeper</span>
+                </button>
+                <button class="wicon" type="button" data-open="solitaire">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="16" height="22" rx="2" fill="#fff" stroke="#000" transform="rotate(-8 12 17)"/><rect x="11" y="5" width="17" height="23" rx="2" fill="#fff" stroke="#000"/><text x="19.5" y="15" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#b3132b">♥</text><text x="19.5" y="25" text-anchor="middle" font-family="Georgia, serif" font-size="10" fill="#b3132b">♦</text></svg>
+                  <span>Solitaire</span>
+                </button>
+                <button class="wicon" type="button" data-open="recycle">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 10h16l-2 18H10z" fill="#c8c8c8" stroke="#000"/><path d="M6 7h20v4H6z" fill="#d9d9d9" stroke="#000"/><path d="M13 5h6v2h-6z" fill="#c8c8c8" stroke="#000"/><path d="M12 14h8M12 18h8M12 22h8" stroke="#008000" stroke-width="2"/></svg>
+                  <span>Recycle Bin</span>
+                </button>
+                <button class="wicon" type="button" data-open="wizard">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l7 13H9z" fill="#5a2a9a" stroke="#000"/><path d="M5 17h22l-3 5H8z" fill="#3f1f73" stroke="#000"/><path d="M14 9l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L11 11.3l2-.3z" fill="#ffe14d"/><path d="M22 22h2v7h-2z" fill="#8a5a2b" stroke="#000" stroke-width=".5"/><path d="M22.5 19l2.5 2.5-2.5 2.5L20 21.5z" fill="#ffe14d" stroke="#000" stroke-width=".5"/></svg>
+                  <span>Desk Wizard</span>
+                </button>
+                <a class="wicon" id="ico-gh" href="https://github.com/GabrielCiolac" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8h11l3-3h14v22H2z" fill="#ffc24d" stroke="#000"/><path d="M2 12h28" stroke="#000"/><path d="M13 24c-3 0-3-2-4-2M19 25v-2c0-1-.6-1.5-1.2-1.7 2.5-.3 4.2-1.3 4.2-4.3 0-1-.3-1.6-.9-2.2.1-.5.4-1.3-.1-2.3 0 0-.7-.2-2.3 1a7 7 0 0 0-3.8 0c-1.6-1.2-2.3-1-2.3-1-.5 1-1 2.8-.1 4.5-.6.6-.9 1.2-.9 2.2 0 3 1.7 4 4.2 4.3-.4.2-.7.6-.8 1.2-.7.3-2 .4-2.9-.9" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>GitHub</span>
+                </a>
+                <a class="wicon" id="ico-li" href="https://www.linkedin.com/in/gabriel-ciolac/" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="4" fill="#3b679c" stroke="#000"/><text x="16" y="22" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#fff">in</text></svg>
+                  <span>LinkedIn</span>
+                </a>
+                <div id="repos" aria-label="My projects"></div>
+              </div>
+
+              <!-- My Computer -->
+              <section class="win" id="win-computer" data-win="computer" hidden aria-label="My Computer">
+                <div class="win-title"><span class="t">My Computer</span><button class="win-btn" type="button" data-min aria-label="Minimize">–</button><button class="win-btn" type="button" data-close aria-label="Close">×</button></div>
+                <div class="win-menu"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+                <div class="win-body">
+                  <div class="drive-grid">
+                    <button class="drive" type="button" data-open="about"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="6" width="24" height="20" fill="#d9d9d9" stroke="#000"/><rect x="7" y="9" width="18" height="10" fill="#fff6e4" stroke="#000"/><rect x="8" y="22" width="14" height="2" fill="#555"/><rect x="18" y="4" width="8" height="4" fill="#c8c8c8" stroke="#000"/></svg><span>Local Disk (C:)</span></button>
+                    <button class="drive" type="button" data-open="about"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="8" width="24" height="17" fill="#d9d9d9" stroke="#000"/><rect x="7" y="11" width="9" height="6" fill="#fff" stroke="#000"/><rect x="8" y="19" width="12" height="1.5" fill="#555"/><rect x="21" y="11" width="4" height="4" fill="#333"/></svg><span>3½ Floppy (A:)</span></button>
+                    <button class="drive" type="button" data-open="about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="#fff6e4" stroke="#000"/><path d="M20 3v7h6" fill="none" stroke="#000"/><path d="M11 15h11M11 19h11M11 23h8" stroke="#000"/></svg><span>README.TXT</span></button>
+                    <button class="drive" type="button" data-open="wizard"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l7 13H9z" fill="#5a2a9a" stroke="#000"/><path d="M5 17h22l-3 5H8z" fill="#3f1f73" stroke="#000"/><path d="M14 9l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L11 11.3l2-.3z" fill="#ffe14d"/></svg><span>Desk Wizard</span></button>
+                  </div>
+                  <p class="drive-status">4 object(s) · 1 cat hair</p>
+                </div>
+              </section>
+
+              <!-- README.TXT in Notepad -->
+              <section class="win" id="win-about" data-win="about" hidden aria-label="README.TXT in Notepad">
+                <div class="win-title"><span class="t">README.TXT - Notepad</span><button class="win-btn" type="button" data-min aria-label="Minimize">–</button><button class="win-btn" type="button" data-close aria-label="Close">×</button></div>
+                <div class="win-menu"><span>File</span><span>Edit</span><span>Search</span><span>Help</span></div>
+                <div class="win-body">
+                  <div class="np"><h3>Hi, I'm Gabriel.</h3><p>I build things in Toronto. This desktop is a small tribute to the computer I grew up on.</p><p>The yellow folders are my latest GitHub projects; they open in a new tab.</p><p>Minesweeper and Solitaire both work. Right-click to plant a flag, or use Flag mode on a phone. Double-click a solitaire card to send it straight up.</p><p>Find me at <a href="https://github.com/GabrielCiolac" target="_blank" rel="noopener">github.com/GabrielCiolac</a> or <a href="https://www.linkedin.com/in/gabriel-ciolac/" target="_blank" rel="noopener">LinkedIn</a>.</p><p>-- Gabriel</p></div>
+                  <p class="drive-status" id="crtMsg">Double-click a shortcut. Or single-click. I'm not the police.</p>
+                </div>
+              </section>
+
+              <!-- Minesweeper -->
+              <section class="win" id="win-mines" data-win="mines" hidden aria-label="Minesweeper">
+                <div class="win-title"><span class="t">Minesweeper</span><button class="win-btn" type="button" data-min aria-label="Minimize">–</button><button class="win-btn" type="button" data-close aria-label="Close">×</button></div>
+                <div class="win-menu"><span>Game</span><span>Help</span></div>
+                <div class="win-body">
+                  <div class="ms">
+                    <div class="ms-top">
+                      <div class="ms-led" id="msMines" aria-label="Mines remaining">010</div>
+                      <button class="ms-face" id="msFace" type="button" aria-label="New game">🙂</button>
+                      <div class="ms-led" id="msTime" aria-label="Seconds elapsed">000</div>
+                    </div>
+                    <div class="ms-board" id="msBoard" role="grid" aria-label="Minesweeper board"></div>
+                    <div class="ms-foot"><button class="w98-btn" id="msFlag" type="button" aria-pressed="false">Flag mode: off</button><span class="ms-hint">Right-click plants a flag</span></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Solitaire -->
+              <section class="win" id="win-sol" data-win="solitaire" hidden aria-label="Solitaire">
+                <div class="win-title"><span class="t">Solitaire</span><button class="win-btn" type="button" data-min aria-label="Minimize">–</button><button class="win-btn" type="button" data-close aria-label="Close">×</button></div>
+                <div class="win-menu"><span>Game</span><span>Deal</span><span>Help</span></div>
+                <div class="win-body">
+                  <div class="sol" id="sol">
+                    <div class="sol-top">
+                      <button class="sol-stock" id="solStock" type="button" aria-label="Stock: click to draw"></button>
+                      <div class="sol-waste" id="solWaste" aria-label="Waste pile"></div>
+                      <div aria-hidden="true"></div>
+                      <div class="sol-found" data-col="0" aria-label="Foundation 1"></div>
+                      <div class="sol-found" data-col="1" aria-label="Foundation 2"></div>
+                      <div class="sol-found" data-col="2" aria-label="Foundation 3"></div>
+                      <div class="sol-found" data-col="3" aria-label="Foundation 4"></div>
+                    </div>
+                    <div class="sol-tableau" id="solTableau"></div>
+                    <div class="sol-foot">
+                      <button class="w98-btn" id="solNew" type="button">New game</button>
+                      <button class="w98-btn" id="solUndo" type="button">Undo</button>
+                      <span id="solMsg" role="status"></span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Recycle Bin -->
+              <section class="win" id="win-display" data-win="display" hidden aria-label="Display Properties">
+                <div class="win-title"><span class="t">Display Properties</span><button class="win-btn" type="button" data-close aria-label="Close">×</button></div>
+                <div class="win-body">
+                  <div class="disp">
+                    <div class="disp-mon" aria-hidden="true"><div class="disp-screen" id="dispPreview"></div><div class="disp-stand"></div></div>
+                    <div class="disp-label">Wallpaper:</div>
+                    <div class="disp-list" id="dispList" role="listbox" aria-label="Wallpaper"></div>
+                    <div class="disp-btns"><button class="w98-btn" type="button" id="dispOk">OK</button><button class="w98-btn" type="button" data-close>Cancel</button><button class="w98-btn" type="button" id="dispApply">Apply</button></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- right-click menu on the desktop -->
+              <div class="ctx" id="deskCtx" hidden role="menu" aria-label="Desktop menu">
+                <button class="ctx-item" type="button" role="menuitem" disabled>Arrange Icons</button>
+                <button class="ctx-item" type="button" role="menuitem" data-ctx="refresh">Refresh</button>
+                <div class="ctx-sep"></div>
+                <button class="ctx-item" type="button" role="menuitem" data-ctx="wallpaper">Change Wallpaper…</button>
+                <button class="ctx-item" type="button" role="menuitem" data-ctx="wallpaper">Properties</button>
+              </div>
+
+              <section class="win" id="win-recycle" data-win="recycle" hidden aria-label="Recycle Bin">
+                <div class="win-title"><span class="t">Recycle Bin</span><button class="win-btn" type="button" data-min aria-label="Minimize">–</button><button class="win-btn" type="button" data-close aria-label="Close">×</button></div>
+                <div class="win-menu"><span>File</span><span>Edit</span><span>Help</span></div>
+                <div class="win-body"><div class="np"><p>The Recycle Bin is empty.</p><p>Muscles knocked a pen off the desk and considers that recycling.</p></div></div>
+              </section>
+
+              <!-- Shut Down -->
+              <section class="win" id="win-shutdown" data-win="shutdown" hidden aria-label="Shut down">
+                <div class="win-title"><span class="t">Shut Down GabeOS</span><button class="win-btn" type="button" data-close aria-label="Close">×</button></div>
+                <div class="win-body">
+                  <p class="shut-copy">It's now safe to turn off your computer.</p>
+                  <div class="shut-row"><button class="w98-btn" id="shutRoom" type="button">Back to the room</button><button class="w98-btn" type="button" data-close>Cancel</button></div>
+                </div>
+              </section>
+
+              <div class="start" id="startMenu" hidden role="menu" aria-label="Start menu">
+                <div class="start-banner" aria-hidden="true">GabeOS<b>98</b></div>
+                <div class="start-list">
+                  <button class="start-item" type="button" role="menuitem" data-open="mines"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" fill="#c0c0c0" stroke="#000"/><circle cx="16" cy="17" r="6" fill="#000"/><path d="M16 8v18M7 17h18M10 11l12 12M22 11L10 23" stroke="#000" stroke-width="2"/></svg>Minesweeper</button>
+                  <button class="start-item" type="button" role="menuitem" data-open="solitaire"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="11" y="5" width="17" height="23" rx="2" fill="#fff" stroke="#000"/><text x="19.5" y="20" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#b3132b">♦</text></svg>Solitaire</button>
+                  <div class="start-sep"></div>
+                  <button class="start-item" type="button" role="menuitem" data-open="about"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 3h13l6 6v20H7z" fill="#fff6e4" stroke="#000"/><path d="M20 3v7h6" fill="none" stroke="#000"/><path d="M11 15h11M11 19h11M11 23h8" stroke="#000"/></svg>README.TXT</button>
+                  <div class="start-sep"></div>
+                  <button class="start-item" type="button" role="menuitem" data-open="wizard"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l7 13H9z" fill="#5a2a9a" stroke="#000"/><path d="M5 17h22l-3 5H8z" fill="#3f1f73" stroke="#000"/><path d="M14 9l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L11 11.3l2-.3z" fill="#ffe14d"/></svg>Desk Wizard<span class="arrow">▶</span></button>
+                  <div class="start-sep"></div>
+                  <button class="start-item" type="button" role="menuitem" data-open="shutdown"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="#c8c8c8" stroke="#000"/><path d="M11 10a7 7 0 1 0 10 0" fill="none" stroke="#000" stroke-width="2"/><path d="M16 7v7" stroke="#000" stroke-width="2"/></svg>Shut Down…</button>
+                </div>
+              </div>
+
+              <div class="wiz" id="wiz" hidden>
+                <div class="wiz-figure" aria-hidden="true">
+                  <svg viewBox="0 0 24 32" shape-rendering="crispEdges">
+                    <path d="M12 0 L18 9 H6 Z" fill="#4b2a8a"/>
+                    <path d="M5 9 H19 V11 H5 Z" fill="#37206b"/>
+                    <path d="M12 2 L13 5 L14 3 L15 6 L13 5 Z" fill="#ffe14d"/>
+                    <rect x="7" y="11" width="10" height="6" fill="#f2c6a0"/>
+                    <rect x="8" y="12" width="3" height="3" fill="#bfe9ff" stroke="#333" stroke-width="1"/>
+                    <rect x="13" y="12" width="3" height="3" fill="#bfe9ff" stroke="#333" stroke-width="1"/>
+                    <rect x="11" y="13" width="2" height="1" fill="#333"/>
+                    <rect x="9" y="17" width="6" height="2" fill="#e8b48e"/>
+                    <path d="M6 18 H18 V23 H16 V26 H14 V24 H10 V26 H8 V23 H6 Z" fill="#ececf7"/>
+                    <path d="M7 22 H17 V30 H7 Z" fill="#6a3fb5"/>
+                    <path d="M6 25 H18 V27 H6 Z" fill="#f2c14e"/>
+                    <rect x="4" y="23" width="3" height="2" fill="#6a3fb5"/>
+                    <rect x="3" y="24" width="2" height="2" fill="#f2c6a0"/>
+                    <rect x="17" y="23" width="3" height="2" fill="#6a3fb5"/>
+                    <rect x="19" y="24" width="2" height="2" fill="#f2c6a0"/>
+                    <path d="M20 25 L22 17" stroke="#8a5a2b" stroke-width="1.5"/>
+                    <path d="M22 12 l1.1 2.2 2.2 1.1 -2.2 1.1 -1.1 2.2 -1.1-2.2 -2.2-1.1 2.2-1.1z" fill="#ffe14d"/>
+                    <rect x="7" y="30" width="4" height="2" fill="#2b1a4f"/>
+                    <rect x="13" y="30" width="4" height="2" fill="#2b1a4f"/>
+                  </svg>
+                </div>
+                <div class="wiz-bubble" role="status">
+                  <p id="wizText">Welcome to Gabriel's PC.</p>
+                  <div class="wiz-btns"><button class="w98-btn" id="wizNext" type="button">Next tip</button><button class="w98-btn" id="wizClose" type="button">That's all</button></div>
+                </div>
+              </div>
+
+              <div class="taskbar">
+                <button class="startbtn" id="startBtn" type="button" aria-expanded="false" aria-controls="startMenu">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#ffc24d" stroke="#1b0f24" stroke-width="1.5"/><path d="M11 5.6 Q9.9 4.3 8 4.3 Q4.6 4.3 4.6 8 Q4.6 11.7 8 11.7 Q11 11.7 11.2 8.6 L8.3 8.6" fill="none" stroke="#1b0f24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  Start
+                </button>
+                <div class="taskbtns" id="taskBtns"></div>
+                <div class="tray"><span id="w98Clock">--:--</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scrim" id="scrim" hidden>
+      <div class="note" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+        <h2 id="noteTitle">Title</h2>
+        <p id="noteBody">Body</p>
+        <button class="btn" id="noteClose" type="button">Back to the room</button>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="bar">
+    <div class="slots" role="group" aria-label="Things in the room">
+      <button class="slot" data-target="hot-news" aria-label="Newspaper: read the blog" data-label="Read the paper">
+        <svg viewBox="0 0 44 40"><path d="M6 8 L36 6 L38 34 L8 36 Z" fill="#fff6e4" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round"/><path d="M11 12 H32" stroke="#1b0f24" stroke-width="4"/><path d="M11 18 H20 V28 H11 Z" fill="#ffc24d" stroke="#1b0f24" stroke-width="2"/><path d="M23 19 H32 M23 24 H32 M23 29 H30" stroke="#1b0f24" stroke-width="2"/></svg>
+      </button>
+      <button class="slot" data-target="hot-mail" aria-label="Letter: write to Gabriel" data-label="Write me a letter">
+        <svg viewBox="0 0 44 40"><path d="M4 10 L40 8 L40 32 L5 34 Z" fill="#fff" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round"/><path d="M5 11 L22 23 L39 9" fill="none" stroke="#1b0f24" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 26 c-3 -4 -9 -1 -5 4 l5 4 l5 -4 c4 -5 -2 -8 -5 -4z" fill="#e0548a" stroke="#1b0f24" stroke-width="2"/></svg>
+      </button>
+      <button class="slot" data-target="hot-pc" aria-label="Computer: GitHub, LinkedIn and games" data-label="Boot up the computer">
+        <svg viewBox="0 0 44 40"><path d="M6 4 Q22 2 38 4 Q41 16 38 28 Q22 30 6 28 Q3 16 6 4 Z" fill="#f1e2b8" stroke="#1b0f24" stroke-width="3"/><path d="M10 8 Q22 7 34 8 Q36 16 34 24 Q22 25 10 24 Q8 16 10 8 Z" fill="#1f6a5c" stroke="#1b0f24" stroke-width="2"/><path d="M13 13 H22 M13 18 H28" stroke="#9affd8" stroke-width="2.5"/><path d="M8 36 L12 31 H32 L36 36 Z" fill="#f1e2b8" stroke="#1b0f24" stroke-width="2.5" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="slot" id="slotLights" data-target="hot-lights" aria-label="Christmas lights: switch on or off" data-label="Switch the lights off" hidden>
+        <svg viewBox="0 0 44 40"><path d="M4 8 Q22 20 40 8" fill="none" stroke="#1b0f24" stroke-width="2.5"/><g class="sb" stroke="#1b0f24" stroke-width="2"><ellipse cx="10" cy="20" rx="4" ry="6" fill="#ff4d4d"/><ellipse cx="22" cy="24" rx="4" ry="6" fill="#ffd24d"/><ellipse cx="34" cy="20" rx="4" ry="6" fill="#4dc3ff"/></g><path d="M10 13 V15 M22 16 V18 M34 13 V15" stroke="#1b0f24" stroke-width="3"/></svg>
+      </button>
+      <button class="slot" id="slotSound" type="button" aria-pressed="false" aria-label="Sound: off" data-label="Turn the sound on">
+        <svg viewBox="0 0 44 40"><path d="M6 15 H14 L24 7 V33 L14 25 H6 Z" fill="#fff1d6" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round"/><g class="snd-on" fill="none" stroke="#1b0f24" stroke-width="3" stroke-linecap="round"><path d="M29 14 Q33 20 29 26"/><path d="M33 10 Q40 20 33 30"/></g><g class="snd-off" stroke="#c23a3a" stroke-width="3.5" stroke-linecap="round"><path d="M29 14 L39 26 M39 14 L29 26"/></g></svg>
+      </button>
+      <button class="slot" data-target="hot-guestbook" aria-label="Guestbook: sign it" data-label="Sign the guestbook">
+        <svg viewBox="0 0 44 40"><path d="M22 10 Q13 5 3 8 L3 33 Q13 30 22 34 Q31 30 41 33 L41 8 Q31 5 22 10 Z" fill="#fff1d6" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round"/><path d="M22 10 V34" stroke="#1b0f24" stroke-width="2.5"/><path d="M7 15 H17 M7 20 H15 M26 15 H36" stroke="#c9a46a" stroke-width="2" stroke-linecap="round"/><path d="M26 25 q2 -4 4 0 t4 0 q1 -3 3 -1" fill="none" stroke="#b3261e" stroke-width="2.4" stroke-linecap="round"/><path d="M8 34 L8 39 L10.5 37 L13 39 L13 33" fill="#b3261e" stroke="#1b0f24" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="slot" data-target="hot-album" aria-label="Photo book: photography" data-label="Flip through the photo book">
+        <svg viewBox="0 0 44 40"><path d="M6 6 L36 4 L38 34 L8 36 Z" fill="#7a4c9a" stroke="#1b0f24" stroke-width="3" stroke-linejoin="round"/><path d="M6 6 L12 6 L14 36 L8 36 Z" fill="#4e2c66" stroke="#1b0f24" stroke-width="2"/><path d="M17 12 L33 11 L34 27 L18 28 Z" fill="#f5a37a" stroke="#1b0f24" stroke-width="2"/><path d="M18 28 L23 20 L27 24 L30 19 L34 27 Z" fill="#5a2a5e"/></svg>
+      </button>
+    </div>
+    <div class="say" id="say" aria-live="polite"><span>Look around. Click on anything that looks interesting.</span></div>
+  </div>
+
+  <div class="preview" id="preview" hidden>
+    <b>Preview</b>
+    <div class="grp" role="group" aria-label="Time of day"><span>Time</span>
+      <button type="button" data-ph="auto" aria-pressed="true">Live</button><button type="button" data-ph="dawn" aria-pressed="false">Dawn</button><button type="button" data-ph="day" aria-pressed="false">Day</button><button type="button" data-ph="dusk" aria-pressed="false">Dusk</button><button type="button" data-ph="night" aria-pressed="false">Night</button>
+    </div>
+    <div class="grp" role="group" aria-label="Weather"><span>Weather</span>
+      <button type="button" data-wx="auto" aria-pressed="true">Live</button><button type="button" data-wx="0" aria-pressed="false">Clear</button><button type="button" data-wx="3" aria-pressed="false">Overcast</button><button type="button" data-wx="45" aria-pressed="false">Fog</button><button type="button" data-wx="63" aria-pressed="false">Rain</button><button type="button" data-wx="73" aria-pressed="false">Snow</button><button type="button" data-wx="95" aria-pressed="false">Storm</button>
+    </div>
+    <div class="grp" role="group" aria-label="Temperature"><span>Temp</span>
+      <button type="button" data-t="auto" aria-pressed="true">Live</button><button type="button" data-t="-20" aria-pressed="false">&minus;20&deg;</button><button type="button" data-t="0" aria-pressed="false">0&deg;</button><button type="button" data-t="22" aria-pressed="false">22&deg;</button><button type="button" data-t="35" aria-pressed="false">35&deg;</button>
+    </div>
+    <div class="grp" role="group" aria-label="Plant"><span>Plant</span>
+      <button type="button" data-plant="5">Wilted</button><button type="button" data-plant="30">Droopy</button><button type="button" data-plant="60">Fine</button><button type="button" data-plant="90">Bloom</button><button type="button" data-plant="100">Full</button>
+    </div>
+    <div class="grp" role="group" aria-label="Holiday"><span>Holiday</span>
+      <button type="button" data-hol="auto" aria-pressed="true">Live</button><button type="button" data-hol="none" aria-pressed="false">None</button><button type="button" data-hol="christmas" aria-pressed="false">Christmas</button><button type="button" data-hol="halloween" aria-pressed="false">Halloween</button><button type="button" data-hol="newyear" aria-pressed="false">New Year</button><button type="button" data-hol="easter" aria-pressed="false">Easter</button><button type="button" data-hol="stjean" aria-pressed="false">St-Jean</button><button type="button" data-hol="canada" aria-pressed="false">Canada Day</button><button type="button" data-hol="thanksgiving" aria-pressed="false">Thanksgiving</button><button type="button" data-hol="birthday" aria-pressed="false">Birthday</button>
+    </div>
+    <span id="wxStatus">Loading Toronto weather&hellip;</span>
+  </div>
+
+  <nav class="foot" aria-label="Elsewhere">
+    <span><b>Gabriel Ciolac</b> · Toronto</span>
+    <a href="https://github.com/GabrielCiolac" rel="me">GitHub</a>
+    <a href="https://www.linkedin.com/in/gabriel-ciolac/" rel="me">LinkedIn</a>
+  </nav>
+</div>
+
+<script>
+  import '../scripts/room.js';
+</script>
+
+</body>
+</html>

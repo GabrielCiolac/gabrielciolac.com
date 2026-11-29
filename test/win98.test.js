@@ -1,6 +1,6 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const W = require('../site/room/win98.js');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as W from '../src/scripts/win98.js';
 
 /* deterministic rng so a deal is reproducible */
 function seeded(seed) {

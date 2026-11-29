@@ -1,0 +1,57 @@
+#!/bin/bash
+# Stage a PR's site image for <branch>.gabrielciolac.com.
+# Called by deploy-hook.py as:
+#   site-stage stage <pr> <slug> <image>
+#   site-stage cleanup <pr> <slug>
+# Caddy (stage-router) discovers the container by its labels.
+set -euo pipefail
+log() { logger -t site-stage "$*"; }
+
+action=${1:-}; pr=${2:-}; slug=${3:-}; image=${4:-}
+
+case "$action" in
+  stage)
+    [[ "$pr" =~ ^[0-9]{1,5}$ ]] || { log "bad pr: $pr"; exit 2; }
+    [[ "$slug" =~ ^[a-z0-9][a-z0-9-]{0,39}$ ]] || { log "bad slug: $slug"; exit 2; }
+    [ "$image" = "ghcr.io/gabrielciolac/gabrielciolac.com:pr-$pr" ] || { log "bad image: $image"; exit 2; }
+    ;;
+  cleanup)
+    [[ "$pr" =~ ^[0-9]{1,5}$ ]] || { log "bad pr: $pr"; exit 2; }
+    ;;
+  *)
+    log "usage: site-stage stage <pr> <slug> <image> | cleanup <pr> <slug>"
+    exit 2
+    ;;
+esac
+
+exec 9>/run/site-stage.lock
+flock -n 9 || exit 0
+
+NETWORK=gabe-staging
+DATA=/mnt/.ix-apps/app_mounts/gabrielciolac-site/data
+NAME=site-pr-$pr
+
+if [ "$action" = "cleanup" ]; then
+  docker rm -f "$NAME" >/dev/null 2>&1 || true
+  log "removed $NAME"
+  exit 0
+fi
+
+docker network inspect "$NETWORK" >/dev/null 2>&1 || docker network create "$NETWORK" >/dev/null
+if ! docker pull -q "$image" >/dev/null 2>&1; then
+  log "pull failed: $image"; exit 1
+fi
+
+args=(
+  --name "$NAME" --restart unless-stopped --network "$NETWORK"
+  --add-host pocketbase:host-gateway --add-host deploy-hook:host-gateway
+  --label "caddy=http://$slug.gabrielciolac.com"
+  --label 'caddy.reverse_proxy={{upstreams 80}}'
+  --label 'caddy.header.X-Robots-Tag=noindex'
+)
+# The weather file the room's window uses, if the site app's mount exists.
+[ -d "$DATA" ] && args+=(-v "$DATA:/usr/share/nginx/html/data:ro")
+
+docker rm -f "$NAME" >/dev/null 2>&1 || true
+docker run -d "${args[@]}" "$image" >/dev/null
+log "staged $NAME for https://$slug.gabrielciolac.com ($image)"

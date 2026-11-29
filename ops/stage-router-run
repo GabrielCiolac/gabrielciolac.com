@@ -1,0 +1,20 @@
+#!/bin/bash
+# Keeps the staging router running. Caddy discovers PR containers by label
+# (caddy=http://<slug>.gabrielciolac.com) on the gabe-staging network.
+# NPM forwards *.gabrielciolac.com to this container's host port.
+set -euo pipefail
+NETWORK=gabe-staging
+IMAGE=lucaslorentz/caddy-docker-proxy:2.13.1
+PORT=30023
+
+docker network inspect "$NETWORK" >/dev/null 2>&1 || docker network create "$NETWORK" >/dev/null
+if docker inspect stage-router >/dev/null 2>&1; then
+  docker start stage-router >/dev/null 2>&1 || true
+else
+  docker run -d --name stage-router --restart unless-stopped \
+    --network "$NETWORK" -p "$PORT:80" \
+    -e CADDY_INGRESS_NETWORKS="$NETWORK" \
+    -v /var/run/docker.sock:/var/run/docker.sock:ro \
+    "$IMAGE" >/dev/null
+fi
+logger -t stage-router "running on :$PORT"

@@ -12,13 +12,18 @@ TrueNAS POSTINIT init script through deploy-hook-run. Logs: journalctl -t deploy
 """
 import hashlib
 import hmac
+import json
 import os
+import re
 import subprocess
 import time
 
 BIND = os.environ.get("DEPLOY_HOOK_BIND", "172.16.16.1")
 PORT = int(os.environ.get("DEPLOY_HOOK_PORT", "30089"))
 SCRIPT = os.environ.get("DEPLOY_HOOK_SCRIPT", "/root/bin/site-autodeploy")
+STAGE_SCRIPT = os.environ.get("STAGE_SCRIPT", "/root/bin/site-stage")
+STAGE_IMAGE = "ghcr.io/gabrielciolac/gabrielciolac.com:pr-"
+SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
 SECRET_FILE = os.environ.get("DEPLOY_HOOK_SECRET_FILE", "/root/.deploy-hook-secret")
 WINDOW = 300      # seconds a signed request stays valid
 MAX_BODY = 1024
@@ -45,6 +50,27 @@ def check(secret: bytes, ts: str, sig: str, body: bytes, now: float, seen: dict)
         return 409, "replay"
     seen[sig] = now
     return 202, "redeploy queued"
+
+
+def stage_args(body: bytes, cleanup: bool = False):
+    """Validate a staging request and return (argv, error)."""
+    try:
+        data = json.loads(body)
+    except (TypeError, ValueError):
+        return None, "bad json"
+    if not isinstance(data, dict):
+        return None, "bad json"
+    pr, slug = data.get("pr"), data.get("slug")
+    if not isinstance(pr, int) or isinstance(pr, bool) or not 1 <= pr <= 99999:
+        return None, "bad pr"
+    if not isinstance(slug, str) or not SLUG_RE.match(slug):
+        return None, "bad slug"
+    if cleanup:
+        return [STAGE_SCRIPT, "cleanup", str(pr), slug], None
+    image = data.get("image")
+    if image != f"{STAGE_IMAGE}{pr}":
+        return None, "bad image"
+    return [STAGE_SCRIPT, "stage", str(pr), slug, image], None
 
 
 def serve():  # pragma: no cover - exercised on the NAS, not in unit tests
@@ -75,7 +101,8 @@ def serve():  # pragma: no cover - exercised on the NAS, not in unit tests
             self.reply(405, "POST only")
 
         def do_POST(self):
-            if self.path != "/hook":
+            cleanup = self.path == "/stage-cleanup"
+            if self.path not in ("/hook", "/stage", "/stage-cleanup"):
                 return self.reply(404, "not found")
             n = int(self.headers.get("Content-Length") or 0)
             if n > MAX_BODY:
@@ -84,8 +111,16 @@ def serve():  # pragma: no cover - exercised on the NAS, not in unit tests
             code, msg = check(secret, self.headers.get("X-Deploy-Timestamp", ""),
                               self.headers.get("X-Deploy-Signature", ""), body, time.time(), seen)
             if code == 202:
-                log("accepted %s; running %s" % (body.decode(errors="replace")[:120], SCRIPT))
-                subprocess.Popen([SCRIPT], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
+                if self.path == "/hook":
+                    args, msg = [SCRIPT], "redeploy queued"
+                else:
+                    args, err = stage_args(body, cleanup=cleanup)
+                    if err:
+                        log("bad staging request: %s" % err)
+                        return self.reply(400, err)
+                    msg = "stage queued"
+                log("accepted %s; running %s" % (body.decode(errors="replace")[:120], " ".join(args)))
+                subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
             else:
                 log("rejected: %s" % msg)
             self.reply(code, msg)

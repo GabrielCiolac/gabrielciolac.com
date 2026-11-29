@@ -111,3 +111,7 @@ Open a PR; the `pr-staging` workflow writes the URL to the job summary. Visit
   through the normal moderation; use the staging book with that in mind.
 - Stale containers can be removed with `docker rm -f site-pr-<number>`; the
   Caddy route disappears automatically.
+- `caddy.reverse_proxy` points at the container name instead of the
+  `{{upstreams 80}}` template: the docker-proxy's upstream discovery fails on
+  the NAS's IPv6 gateways (`ParseAddr("fdd0:…/64")`). The name resolves through
+  Docker DNS because the router and the PR containers share `gabe-staging`.

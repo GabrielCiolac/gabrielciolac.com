@@ -259,57 +259,96 @@ body {
 .back li button { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px dotted #9b8e6a; padding: 5px 0; font: 15px/1.25 "Old Standard TT", Georgia, serif; color: #1d1a16; cursor: inherit; }
 .back li button[aria-current="true"] { font-weight: 700; } .back li small { display: block; font-size: 11px; opacity: .65; }
 @media (max-width: 760px) { .courier-ov { position: fixed; z-index: 60; padding: 0; } .paper { width: 100%; height: 100%; max-height: none; border: 0; box-shadow: none; padding: 14px 18px 28px !important; } .paper-x { margin: 0 -6px 4px 8px; } .paper-main { grid-template-columns: 1fr; } .back { border-left: 0; border-top: 1px solid #1d1a16; padding: 8px 0 0; } .paper { transform: none; padding: 10px 12px 16px; } }
-/* the photo book: prints mounted on cream pages; flip one over to read the back */
-.albumov { position: absolute; inset: 0; z-index: 6; background: rgba(10,5,16,.82); display: grid; place-items: center; padding: 12px; }
-.photobook { position: relative; box-sizing: border-box; width: min(980px, 100%); max-height: 100%; overflow: auto; padding: 12px 18px 14px;
-  color: var(--paper); background: linear-gradient(135deg, #5a3577, #2c173c); border: 5px solid var(--ink); border-radius: 14px 18px 12px 16px;
-  box-shadow: 12px 12px 0 rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.08); animation: pop .35s cubic-bezier(.3,1.7,.5,1); }
-.album-x { position: sticky; float: right; top: 0; margin: -6px -10px 0 0; z-index: 3; }
-.album-head { text-align: center; }
-.album-head h2 { margin: 0; font: 400 clamp(24px, 3.6vw, 34px)/1 var(--f-show); color: var(--gold); }
-.album-sub { margin: 2px 0 10px; font: italic 13px var(--f-body); color: var(--muted); }
-.album-pages { display: grid; grid-template-columns: 1fr 1fr; background: #5a3a20; border: 3px solid var(--ink); border-radius: 6px; overflow: hidden; }
-.album-page { min-height: min(52vh, 430px); padding: 18px; background: #fbf1d9; display: grid; place-items: center; }
-.album-page:first-child { box-shadow: inset -16px 0 22px -16px rgba(60,35,10,.55); }
-.album-page:last-child { box-shadow: inset 16px 0 22px -16px rgba(60,35,10,.55); }
-.album-page.album-blank::after { content: ""; width: 62%; aspect-ratio: 4 / 3; border: 2px dashed #e0d2b0; border-radius: 3px; }
+/* the photo book: a painted album that opens, with prints mounted on its pages */
+.albumov { position: absolute; inset: 0; z-index: 6; padding: 0; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 44%, rgba(30,16,42,.95), #0a0510); }
+.photobook { position: absolute; inset: 0; box-sizing: border-box; width: auto; max-width: none; display: block;
+  animation: pop .35s cubic-bezier(.3,1.7,.5,1); }
+.album-x { position: absolute; top: 10px; right: 10px; z-index: 7; }
+.album-title { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 6; margin: 0; font: 400 clamp(22px, 3vw, 32px)/1 var(--f-show); color: var(--gold); text-shadow: 0 2px 4px #000, 0 2px 0 var(--ink); text-align: center; }
+.book-stage { position: absolute; inset: 0; display: block; }
+.book-spread { position: absolute; inset: 0; width: auto; max-width: none; aspect-ratio: auto; margin: 0; }
+.book-art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.book-open-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 54px 14px rgba(8,4,14,.55); }
+.book-open-stage { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: scale(.965);
+  transition: opacity .55s .1s, transform .7s .1s; }
+.photobook.opened .book-open-stage { opacity: 1; visibility: visible; transform: none; }
+.book-page { position: absolute; display: grid; place-items: center; pointer-events: none; }
 /* a mounted print: paper border in front, ruled index card on the back */
-.print { position: relative; width: 100%; max-width: 340px; padding: 0; background: none; border: 0; perspective: 1400px; cursor: inherit; }
-.album-page:nth-child(odd) .print { transform: rotate(-.7deg); }
-.album-page:nth-child(even) .print { transform: rotate(.6deg); }
+.print { position: relative; width: 88%; padding: 0; background: none; border: 0; perspective: 1400px; cursor: inherit; pointer-events: auto; }
+.print.rot-l { transform: rotate(-.8deg); }
+.print.rot-r { transform: rotate(.9deg); }
 .print-inner { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.3,1.1,.4,1); }
 .print.flipped .print-inner { transform: rotateY(180deg); }
 .print-face, .print-back { position: absolute; inset: 0; display: block; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 3px; }
-.print-face { padding: 10px 10px 26px; background: #fdfbf4; box-shadow: 0 3px 0 #d8c9a6, 0 8px 16px rgba(60,35,10,.32); display: grid; place-items: center; }
+.print-face { padding: 10px 10px 26px; background: #faf4e6; box-shadow: 0 3px 0 #d8c9a6, 0 8px 16px rgba(60,35,10,.32); display: grid; place-items: center; }
 .print-face img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 0 0 1px rgba(0,0,0,.06); }
-.print-back { transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 18px 20px; text-align: left;
+.print-back { transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; gap: 9px; padding: 16px 18px; text-align: left; overflow: hidden;
   background: repeating-linear-gradient(#fffaf0 0 27px, #e6d9bb 27px 28px); border: 1px solid #c9b48a; box-shadow: 0 3px 0 #d8c9a6, 0 8px 16px rgba(60,35,10,.32); color: #3a2416; }
-.print-note { display: block; font: 400 22px/1.25 var(--f-show); color: #4a3a6a; transform: rotate(-1.2deg); overflow-wrap: anywhere; }
+.print-note { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; font: 400 20px/1.22 var(--f-show); color: #4a3a6a; transform: rotate(-1.2deg); overflow-wrap: anywhere; }
 .print-title { display: block; font: 700 12px/1.2 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: #6b2a1f; }
 .print-meta { display: block; font: 600 12px/1.3 var(--f-body); letter-spacing: .04em; color: #7a6544; text-transform: uppercase; }
 .print-flip { display: block; margin-top: auto; font: italic 11px var(--f-body); color: #9b8e6a; }
 .print:focus-visible { outline: 4px solid var(--gold); outline-offset: 4px; }
-.album-empty { grid-column: 1 / -1; min-height: min(52vh, 430px); display: grid; place-content: center; justify-items: center; gap: 10px; padding: 30px; text-align: center;
-  background: #fbf1d9; color: #6b5a3a; }
-.album-empty b { font: 400 clamp(22px, 3vw, 31px)/1.1 var(--f-show); color: #6b2a1f; }
-.album-empty p { margin: 0; max-width: 38ch; font: 15px/1.5 var(--f-body); }
-.album-empty .corners { width: 86px; height: 70px; display: grid; place-items: center; border: 2px dashed #c9b48a; border-radius: 4px; font: 26px var(--f-show); color: #c9b48a; }
-.album-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 10px; }
+/* the closed cover, and the page that turns over the spine */
+.book-cover-stage { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; perspective: 1800px; }
+.book-cover-stage[hidden] { display: none; }
+.cover-btn { position: relative; display: block; height: 78%; aspect-ratio: 928 / 876; max-width: 100%; padding: 0; background: none; border: 0; cursor: inherit; }
+.book-cover-img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 16px 26px rgba(0,0,0,.55));
+  transform-origin: 8% 50%; transition: transform .8s cubic-bezier(.35,.7,.3,1), opacity .5s .35s; }
+.cover-mono { position: absolute; inset: 0; pointer-events: none; }
+.cover-mono svg { display: block; width: 100%; height: 100%; }
+.cover-hint { margin: 0; font: italic 13px var(--f-body); color: var(--muted); }
+.book-cover-stage.opening { pointer-events: none; }
+.book-cover-stage.opening .book-cover-img { transform: rotateY(-108deg); opacity: 0; }
+.page-flip { position: absolute; z-index: 4; transform-style: preserve-3d; }
+.flip-face { position: absolute; inset: 0; display: grid; place-items: center; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background-size: 100% 100%; background-repeat: no-repeat; box-shadow: 0 8px 22px rgba(0,0,0,.28); }
+.flip-back { transform: rotateY(180deg); }
+.flip-face .print { pointer-events: none; }
+.album-nav { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0; }
+.album-nav[hidden] { display: none; }
 .album-nav button { width: 46px; height: 42px; font: 20px/1 var(--f-body); color: var(--ink); background: var(--gold); border: 3px solid var(--ink); border-radius: 10px; box-shadow: 0 3px 0 var(--ink); cursor: inherit; }
 .album-nav button:disabled { opacity: .35; }
 .album-nav button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
 .album-nav button:focus-visible { outline: 3px solid var(--crt); outline-offset: 2px; }
-#albumPageNo { min-width: 128px; text-align: center; font: 600 13px var(--f-body); color: var(--muted); letter-spacing: .03em; }
-.album-status { margin: 6px 0 0; min-height: 1.2em; text-align: center; font: 13px var(--f-body); color: var(--muted); }
+#albumPageNo { min-width: 128px; text-align: center; font: 600 13px var(--f-body); color: var(--paper); letter-spacing: .03em; text-shadow: 0 1px 3px #000; }
+.album-status { position: absolute; left: 50%; bottom: 62px; transform: translateX(-50%); z-index: 6; width: min(90%, 640px); margin: 0; min-height: 1.2em; text-align: center; font: 13px var(--f-body); color: var(--paper); text-shadow: 0 1px 3px #000; visibility: hidden; }
+.album-status.empty { left: 30.7%; top: 50%; bottom: auto; transform: translate(-50%, -50%) rotate(-1.5deg); width: min(31%, 420px); font: 400 clamp(17px, 1.9vw, 24px)/1.3 var(--f-show); color: #6b2a1f; text-shadow: none; }
+.photobook.opened .album-status { visibility: visible; }
+.album-status:empty { min-height: 0; }
 @media (max-width: 760px) {
-  .albumov { position: fixed; z-index: 60; padding: 0; }
-  .photobook { width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; box-shadow: none; padding: 10px 12px 18px; }
-  .album-x { position: fixed; top: 10px; right: 10px; float: none; margin: 0; width: 40px; height: 40px; }
-  .album-pages { grid-template-columns: 1fr; }
-  .album-page { min-height: 0; padding: 14px; }
-  .album-page + .album-page { border-top: 1px dotted #c9b48a; }
-  .album-page:first-child, .album-page:last-child { box-shadow: none; }
-  .print { max-width: 100%; }
+  .albumov { position: fixed; z-index: 60; padding: 8px; display: block; overflow-y: auto; background: radial-gradient(ellipse at 50% 40%, #1a0f24 0%, #08040c 75%); }
+  .photobook { position: relative; inset: auto; width: 100%; max-width: none; max-height: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 44px 0 16px; }
+  .photobook:not(.opened) { min-height: 100%; justify-content: center; }
+  .photobook.opened { justify-content: flex-start; }
+  .album-x { position: fixed; top: 6px; right: 6px; }
+  .album-title { position: static; transform: none; font-size: 24px; }
+  .book-stage { position: relative; inset: auto; width: 100%; display: block; }
+  .book-spread { position: relative; inset: auto; width: 100%; max-width: 100%; aspect-ratio: auto; min-height: 0; }
+  .photobook:not(.opened) .book-spread { height: min(62vh, 520px); }
+  .book-open-stage { display: none; position: relative; inset: auto; }
+  .photobook.opened .book-open-stage { display: block; }
+  .book-open-stage::after { content: none; }
+  .book-art { display: none; }
+  .book-page { position: relative !important; left: auto !important; top: auto !important; width: 100% !important; height: auto !important; box-sizing: border-box;
+    aspect-ratio: 525 / 675; border: 6px solid #3a1f4f; border-radius: 5px; background-size: 100% 100%; background-repeat: no-repeat; box-shadow: 0 10px 20px rgba(0,0,0,.5); }
+  #bookPageL { background-image: url(room/book-page-l.webp); }
+  #bookPageR { background-image: url(room/book-page-r.webp); }
+  .book-page + .book-page { margin-top: 10px; }
+  .book-page .print { width: 88%; }
+  .cover-btn { height: min(86%, calc((100vw - 16px) * .94)); }
+  .album-nav { position: sticky; left: auto; bottom: 6px; transform: none; margin-top: 8px; padding: 4px 10px; background: rgba(10,5,16,.72); border-radius: 14px; }
+  .album-status { position: static; transform: none; width: auto; margin-top: 2px; }
+  .album-status.empty { position: static; transform: none; width: auto; font: 15px/1.5 var(--f-body); color: var(--paper); text-shadow: 0 1px 3px #000; }
+  .print-face { padding: 5px 5px 12px; }
+  .print-back { padding: 8px 9px; gap: 4px; }
+  .print-note { font-size: clamp(11px, 3.1vw, 16px); line-height: 1.12; -webkit-line-clamp: 8; }
+  .print-title { display: none; }
+  .print-meta { font-size: 8px; }
+  .print-flip { display: none; }
+  .album-nav button { width: 40px; height: 38px; }
+  .cover-hint { font-size: 12px; }
 }
 /* preview panel (open with #preview) */
 .preview { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 14px; padding: 10px 14px;
@@ -934,14 +973,27 @@ body {
       </article>
     </div>
     <div class="albumov" id="albumOv" hidden role="dialog" aria-modal="true" aria-labelledby="albumTitle">
+      <button class="map-x album-x" id="albumClose" type="button" aria-label="Close the photo book">&times;</button>
       <div class="photobook" id="albumBook">
-        <button class="map-x album-x" id="albumClose" type="button" aria-label="Close the photo book">&times;</button>
-        <header class="album-head">
-          <h2 id="albumTitle">Photographs</h2>
-          <p class="album-sub">Flip a print over to read the back.</p>
-        </header>
-        <div class="album-pages" id="albumPages"></div>
-        <div class="album-nav" id="albumNav">
+        <h2 class="album-title" id="albumTitle">Photographs</h2>
+        <div class="book-stage" id="albumStage">
+          <div class="book-spread" id="bookSpread">
+            <div class="book-open-stage" id="bookOpen">
+              <img class="book-art" src="room/book-open.webp" alt="An open photograph album on a wooden desk, painted in the room's style">
+              <div class="book-page" id="bookPageL"></div>
+              <div class="book-page" id="bookPageR"></div>
+              <div class="page-flip" id="bookFlip" hidden></div>
+            </div>
+            <div class="book-cover-stage" id="bookCover">
+              <button class="cover-btn" id="albumOpen" type="button" aria-label="Open the photo album">
+                <img class="book-cover-img" src="room/book-cover.webp" alt="">
+                <span class="cover-mono" aria-hidden="true"><svg viewBox="0 0 928 876"><text x="472" y="327" text-anchor="middle" dominant-baseline="central" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="76" fill="#3a2416" opacity=".45" transform="translate(1.6 1.6) rotate(-2 472 327)">GC</text><text x="472" y="327" text-anchor="middle" dominant-baseline="central" font-family="'Playfair Display', Georgia, serif" font-weight="900" font-size="76" fill="#c9a24a" opacity=".9" transform="rotate(-2 472 327)">GC</text></svg></span>
+              </button>
+              <p class="cover-hint">Click the album to open it</p>
+            </div>
+          </div>
+        </div>
+        <div class="album-nav" id="albumNav" hidden>
           <button type="button" id="albumPrev" aria-label="Previous page">&#9664;</button>
           <span id="albumPageNo" aria-live="polite"></span>
           <button type="button" id="albumNext" aria-label="Next page">&#9654;</button>
@@ -2694,9 +2746,23 @@ body {
   if (paperHash()) setTimeout(() => openCourier(safeSlug(location.hash.split('/')[1])), 400);
   window.addEventListener('hashchange', () => { if (paperHash() && $('#courierOv').hidden) openCourier(safeSlug(location.hash.split('/')[1])); });
 
-  /* ---------- The photo book: prints from PocketBase, with a note on the back ---------- */
+  /* ---------- The photo book: a painted album that opens, prints with notes on the back ---------- */
   const PHOTOS = 'api/collections/photos/records', ALBUM = window.RoomAlbum;
-  let albumItems = null, albumError = false, albumLoading = null, albumPage = 0;
+  // the page rectangles, measured from the painted spread (percent of book-open.webp)
+  const ALBUM_PAGES = {
+    l: { left: 13.67, top: 15.14, width: 34.18, height: 65.92 },
+    r: { left: 54.69, top: 15.14, width: 33.85, height: 65.92 },
+  };
+  const albumPageEls = { l: $('#bookPageL'), r: $('#bookPageR') };
+  for (const k of ['l', 'r']) {
+    Object.assign(albumPageEls[k].style, {
+      left: ALBUM_PAGES[k].left + '%', top: ALBUM_PAGES[k].top + '%',
+      width: ALBUM_PAGES[k].width + '%', height: ALBUM_PAGES[k].height + '%',
+    });
+  }
+  let albumItems = null, albumError = false, albumLoading = null;
+  let albumPage = 0, albumOpened = false, albumFlipping = false, albumFlipTimer = null, albumOpenTimer = null;
+
   async function loadPhotos() {
     if (albumItems) return albumItems;
     if (!albumLoading) albumLoading = (async () => {
@@ -2712,9 +2778,11 @@ body {
     })();
     return albumLoading;
   }
-  function printNode(rec, index) {
+
+  function printNode(rec, index, side, decorative) {
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'print'; b.setAttribute('aria-pressed', 'false');
+    b.type = 'button'; b.className = 'print ' + (side === 'l' ? 'rot-l' : 'rot-r');
+    b.setAttribute('aria-pressed', 'false');
     b.setAttribute('aria-label', `${ALBUM.altText(rec, index)}. Flip over to read the back.`);
     const inner = document.createElement('span'); inner.className = 'print-inner';
     const front = document.createElement('span'); front.className = 'print-face';
@@ -2727,84 +2795,166 @@ body {
     const back = document.createElement('span'); back.className = 'print-back';
     const title = String(rec.title || '').trim();
     if (title) { const t = document.createElement('span'); t.className = 'print-title'; t.textContent = title; back.append(t); }
-    const note = document.createElement('span'); note.className = 'print-note'; note.textContent = ALBUM.noteText(rec);
+    const noteText = ALBUM.noteText(rec);
+    const note = document.createElement('span'); note.className = 'print-note'; note.textContent = noteText; note.title = noteText;
     const meta = document.createElement('span'); meta.className = 'print-meta'; meta.textContent = ALBUM.backMeta(rec);
     const hint = document.createElement('span'); hint.className = 'print-flip'; hint.textContent = 'flip back';
     back.append(note, meta, hint);
     inner.append(front, back); b.append(inner);
-    b.addEventListener('click', () => {
+    if (decorative) { b.disabled = true; b.tabIndex = -1; }
+    else b.addEventListener('click', () => {
       const on = b.classList.toggle('flipped');
       b.setAttribute('aria-pressed', String(on));
       window.RoomSound && window.RoomSound.play('page');
     });
     return b;
   }
-  function emptyAlbum(error) {
-    const box = document.createElement('div'); box.className = 'album-empty';
-    const c = document.createElement('span'); c.className = 'corners'; c.setAttribute('aria-hidden', 'true'); c.textContent = '✦';
-    const b = document.createElement('b'); b.textContent = error ? 'The book wouldn’t open' : 'No prints in the book yet';
-    const p = document.createElement('p'); p.textContent = error ? 'Try again in a little while.' : 'The darkroom is still warming up. Check back soon for photographs.';
-    box.append(c, b, p); return box;
-  }
+
   function renderAlbum() {
-    const pages = $('#albumPages'), n = albumItems ? albumItems.length : 0;
-    pages.textContent = '';
-    $('#albumPrev').disabled = true; $('#albumNext').disabled = true; $('#albumPageNo').textContent = '';
-    $('#albumNav').hidden = !n;
-    if (!n) { pages.append(emptyAlbum(albumError)); return; }
+    const n = albumItems ? albumItems.length : 0;
+    albumPageEls.l.textContent = ''; albumPageEls.r.textContent = '';
+    $('#bookFlip').hidden = true; $('#bookFlip').textContent = '';
     albumPage = ALBUM.clampPage(albumPage, n);
-    const items = ALBUM.spreadAt(albumItems, albumPage);
-    for (let i = 0; i < ALBUM.PER_SPREAD; i++) {
-      const page = document.createElement('div'); page.className = 'album-page';
-      if (items[i]) page.append(printNode(items[i], albumPage * ALBUM.PER_SPREAD + i));
-      else page.classList.add('album-blank');
-      pages.append(page);
+    if (n) {
+      const items = ALBUM.spreadAt(albumItems, albumPage);
+      if (items[0]) albumPageEls.l.append(printNode(items[0], albumPage * 2, 'l'));
+      if (items[1]) albumPageEls.r.append(printNode(items[1], albumPage * 2 + 1, 'r'));
     }
-    $('#albumPrev').disabled = albumPage <= 0;
-    $('#albumNext').disabled = albumPage >= ALBUM.spreadCount(n) - 1;
-    $('#albumPageNo').textContent = `${albumPage * ALBUM.PER_SPREAD + 1}–${Math.min(n, (albumPage + 1) * ALBUM.PER_SPREAD)} of ${n}`;
+    $('#albumNav').hidden = !(albumOpened && n > 0);
+    $('#albumPrev').disabled = albumPage <= 0 || albumFlipping;
+    $('#albumNext').disabled = albumFlipping || albumPage >= ALBUM.spreadCount(n) - 1;
+    const from = albumPage * 2 + 1, to = Math.min(n, (albumPage + 1) * 2);
+    $('#albumPageNo').textContent = n ? (from === to ? `${from} of ${n}` : `${from}–${to} of ${n}`) : '';
+    $('#albumStatus').textContent = n ? ''
+      : albumError ? 'The book wouldn’t open. Try again in a little while.'
+      : albumItems ? 'No prints in the book yet — the darkroom is still warming up.'
+      : 'Opening the book…';
+    $('#albumStatus').classList.toggle('empty', !n && !albumError && !!albumItems);
   }
-  function turnAlbum(delta) {
-    const n = albumItems ? albumItems.length : 0, next = ALBUM.clampPage(albumPage + delta, n);
-    if (next === albumPage) return;
-    albumPage = next; window.RoomSound && window.RoomSound.play('page');
-    renderAlbum(); $('#albumBook').scrollTop = 0;
+
+  function flipTo(delta) {
+    if (!albumOpened || albumFlipping) return;
+    const n = albumItems ? albumItems.length : 0;
+    const next = ALBUM.clampPage(albumPage + delta, n);
+    if (!n || next === albumPage) return;
+    if (window.matchMedia && matchMedia('(max-width: 760px)').matches) {
+      albumPage = next; renderAlbum();
+      window.RoomSound && window.RoomSound.play('page');
+      return;
+    }
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { albumPage = next; renderAlbum(); return; }
+    albumFlipping = true;
+    $('#albumPrev').disabled = true; $('#albumNext').disabled = true;
+    const forward = delta > 0;
+    const srcSide = forward ? 'r' : 'l', backSide = forward ? 'l' : 'r';
+    const src = ALBUM_PAGES[srcSide];
+    const frontRec = albumItems[albumPage * 2 + (forward ? 1 : 0)];
+    const backRec = albumItems[next * 2 + (forward ? 0 : 1)];
+    // the destination page is already underneath, so it is revealed as the sheet lifts
+    const revealedRec = albumItems[next * 2 + (forward ? 1 : 0)];
+    albumPageEls[srcSide].textContent = '';
+    if (revealedRec) albumPageEls[srcSide].append(printNode(revealedRec, next * 2 + (forward ? 1 : 0), srcSide));
+    const flip = $('#bookFlip');
+    flip.hidden = false; flip.textContent = ''; flip.setAttribute('aria-hidden', 'true');
+    Object.assign(flip.style, {
+      left: src.left + '%', top: src.top + '%', width: src.width + '%', height: src.height + '%',
+      transformOrigin: forward ? 'left center' : 'right center',
+      transition: 'none', transform: 'rotateY(0deg)',
+    });
+    const front = document.createElement('div'); front.className = 'flip-face flip-front';
+    front.style.backgroundImage = `url(room/book-page-${srcSide}.webp)`;
+    const back = document.createElement('div'); back.className = 'flip-face flip-back';
+    back.style.backgroundImage = `url(room/book-page-${backSide}.webp)`;
+    if (frontRec) front.append(printNode(frontRec, albumPage * 2 + (forward ? 1 : 0), srcSide, true));
+    if (backRec) back.append(printNode(backRec, next * 2 + (forward ? 0 : 1), backSide, true));
+    flip.append(front, back);
+    void flip.offsetWidth;
+    flip.style.transition = 'transform .68s cubic-bezier(.3,.7,.25,1)';
+    flip.style.transform = `rotateY(${forward ? -180 : 180}deg)`;
+    window.RoomSound && window.RoomSound.play('page');
+    albumFlipTimer = setTimeout(() => {
+      albumPage = next; albumFlipping = false; albumFlipTimer = null;
+      flip.hidden = true; flip.textContent = '';
+      flip.style.transition = 'none'; flip.style.transform = '';
+      renderAlbum();
+    }, 700);
   }
+
+  function resetAlbumView() {
+    clearTimeout(albumFlipTimer); albumFlipTimer = null;
+    clearTimeout(albumOpenTimer); albumOpenTimer = null;
+    albumOpened = false; albumPage = 0; albumFlipping = false;
+    $('#albumBook').classList.remove('opened');
+    $('#bookCover').hidden = false; $('#bookCover').classList.remove('opening');
+    $('#albumNav').hidden = true; $('#albumStatus').textContent = '';
+    albumPageEls.l.textContent = ''; albumPageEls.r.textContent = '';
+    const flip = $('#bookFlip'); flip.hidden = true; flip.textContent = '';
+    flip.style.transform = ''; flip.style.transition = 'none';
+  }
+
   async function openAlbum() {
     hideTip(); lastFocus = document.activeElement;
-    $('#albumOv').hidden = false; $('#albumPages').textContent = ''; $('#albumPageNo').textContent = '';
-    $('#albumPrev').disabled = true; $('#albumNext').disabled = true; $('#albumStatus').textContent = 'Opening the book…';
+    $('#albumOv').hidden = false; resetAlbumView();
     $('#albumClose').focus({ preventScroll: true });
     await loadPhotos();
     if ($('#albumOv').hidden) return;    // closed again before the prints arrived
-    $('#albumStatus').textContent = '';
     renderAlbum();
     history.replaceState(null, '', '#album');
   }
+
+  function openBook() {
+    if (albumOpened) return;
+    albumOpened = true;
+    if (window.matchMedia && matchMedia('(max-width: 760px)').matches) {
+      $('#albumBook').classList.add('opened');
+      $('#bookCover').hidden = true;
+      renderAlbum();
+      window.RoomSound && window.RoomSound.play('page');
+      $('#albumClose').focus({ preventScroll: true });
+      return;
+    }
+    $('#albumBook').classList.add('opened');
+    $('#bookCover').classList.add('opening');
+    renderAlbum();                       // the prints are already in place behind the cover
+    $('#albumNav').hidden = true;        // ...but the controls wait for the cover to finish
+    window.RoomSound && window.RoomSound.play('page');
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    albumOpenTimer = setTimeout(() => {
+      if (!albumOpened) return;
+      $('#bookCover').hidden = true; $('#bookCover').classList.remove('opening');
+      renderAlbum();
+      $('#albumClose').focus({ preventScroll: true });
+    }, reduce ? 0 : 900);
+  }
+
   function closeAlbum() {
-    $('#albumOv').hidden = true; albumPage = 0;
+    $('#albumOv').hidden = true;
+    resetAlbumView();
     if (/^#album(\/|$)/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
     lastFocus && lastFocus.focus && lastFocus.focus();
   }
+
+  $('#albumOpen').addEventListener('click', openBook);
   $('#albumClose').addEventListener('click', closeAlbum);
   $('#albumOv').addEventListener('click', (e) => { if (e.target.id === 'albumOv') closeAlbum(); });
-  $('#albumPrev').addEventListener('click', () => turnAlbum(-1));
-  $('#albumNext').addEventListener('click', () => turnAlbum(1));
+  $('#albumPrev').addEventListener('click', () => flipTo(-1));
+  $('#albumNext').addEventListener('click', () => flipTo(1));
   document.addEventListener('keydown', (e) => {
     if ($('#albumOv').hidden) return;
     if (e.key === 'Escape') { closeAlbum(); return; }
+    if (!albumOpened) return;
     if ((e.key === ' ' || e.key === 'Enter') && e.target.closest && e.target.closest('.print')) return; // the print button handles it
-    if (e.key === 'ArrowLeft') { e.preventDefault(); turnAlbum(-1); }
-    if (e.key === 'ArrowRight') { e.preventDefault(); turnAlbum(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); flipTo(-1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); flipTo(1); }
   });
-  // swipe sideways on the pages to turn them; a tap still flips the print
+  // swipe sideways on the open book to turn the page; a tap still flips a print
   let albumSwipe = null;
-  $('#albumPages').addEventListener('touchstart', (e) => { const t = e.changedTouches[0]; albumSwipe = { x: t.clientX, y: t.clientY }; }, { passive: true });
-  $('#albumPages').addEventListener('touchend', (e) => {
+  $('#bookSpread').addEventListener('touchstart', (e) => { const t = e.changedTouches[0]; albumSwipe = { x: t.clientX, y: t.clientY }; }, { passive: true });
+  $('#bookSpread').addEventListener('touchend', (e) => {
     if (!albumSwipe) return;
     const t = e.changedTouches[0], dx = t.clientX - albumSwipe.x, dy = t.clientY - albumSwipe.y;
     albumSwipe = null;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) turnAlbum(dx < 0 ? 1 : -1);
+    if (albumOpened && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) flipTo(dx < 0 ? 1 : -1);
   }, { passive: true });
   // gabrielciolac.com/#album opens the book
   const albumHash = () => location.hash === '#album' || location.hash.startsWith('#album/');

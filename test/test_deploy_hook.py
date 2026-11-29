@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import pathlib
 import unittest
 
@@ -70,6 +71,41 @@ class CheckTests(unittest.TestCase):
             env={"TS": str(NOW), "BODY": BODY.decode(), "SECRET": SECRET.decode(), "PATH": "/usr/bin:/bin:/usr/local/bin:/opt/homebrew/bin"},
             capture_output=True, text=True, check=True).stdout.strip()
         self.assertEqual("sha256=" + out, hook.sign(SECRET, str(NOW), BODY))
+
+
+class StageArgsTests(unittest.TestCase):
+    def stage(self, **over):
+        body = {"pr": 31, "slug": "app-host", "image": hook.STAGE_IMAGE + "31"}
+        body.update(over)
+        return json.dumps(body).encode()
+
+    def test_valid_stage(self):
+        args, err = hook.stage_args(self.stage())
+        self.assertIsNone(err)
+        self.assertEqual(args, [hook.STAGE_SCRIPT, "stage", "31", "app-host", hook.STAGE_IMAGE + "31"])
+
+    def test_valid_cleanup(self):
+        args, err = hook.stage_args(json.dumps({"pr": 31, "slug": "app-host"}).encode(), cleanup=True)
+        self.assertIsNone(err)
+        self.assertEqual(args, [hook.STAGE_SCRIPT, "cleanup", "31", "app-host"])
+
+    def test_bad_json(self):
+        for body in (b"not json", b"[]", b"null"):
+            self.assertEqual(hook.stage_args(body), (None, "bad json"))
+
+    def test_bad_pr(self):
+        for pr in ("31", 0, 100000, True, None):
+            self.assertEqual(hook.stage_args(self.stage(pr=pr)), (None, "bad pr"), pr)
+
+    def test_bad_slug(self):
+        for slug in ("App-Host", "app_host", "-app", "a" * 41, ""):
+            self.assertEqual(hook.stage_args(self.stage(slug=slug)), (None, "bad slug"), slug)
+
+    def test_bad_image(self):
+        for image in ("ghcr.io/gabrielciolac/gabrielciolac.com:latest",
+                      "ghcr.io/gabrielciolac/gabrielciolac.com:pr-32",
+                      "ghcr.io/someone/else:pr-31", ""):
+            self.assertEqual(hook.stage_args(self.stage(image=image)), (None, "bad image"), image)
 
 
 if __name__ == "__main__":

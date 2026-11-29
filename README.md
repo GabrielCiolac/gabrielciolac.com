@@ -18,7 +18,9 @@ The homepage is a point-and-click room built with Astro: `src/pages/index.astro`
 
 **Tests:** `npm test` (or `node --test test/*.test.js`; room logic, game rules, page script, assets, no internal IPs) and `python3 -m unittest discover -s test -p 'test_*.py'` (deploy hook). CI runs both before building an image.
 
-The NAS-side scripts are versioned in `ops/` (`deploy-hook.py`, `deploy-hook-run`, `site-autodeploy`, `fetch-weather.py`); copy them to `/root/bin/` on the NAS after changing them.
+The NAS-side scripts are versioned in `ops/` (`deploy-hook.py`, `deploy-hook-run`, `site-autodeploy`, `fetch-weather.py`, `site-stage`, `stage-router-run`); copy them to `/root/bin/` on the NAS after changing them.
+
+**PR staging:** same-repo PRs deploy to `https://<branch-slug>.gabrielciolac.com` through a Caddy router on the NAS, with cleanup on close. Setup and architecture: [`ops/staging.md`](ops/staging.md).
 
 To make the mail table open an email, set `MAIL_TO` near the top of the script in `src/scripts/room.js`.
 

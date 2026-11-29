@@ -1,8 +1,10 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const S = require('../site/room/sound.js');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { RoomSound as S } from '../src/scripts/sound.js';
+
+const root = path.join(import.meta.dirname, '..');
 
 test('sound module loads without Web Audio and stays silent', () => {
   assert.equal(S.isEnabled(), false);              // off by default
@@ -15,9 +17,10 @@ test('sound module loads without Web Audio and stays silent', () => {
 });
 
 test('every sound the page asks for exists', () => {
-  const html = fs.readFileSync(path.join(__dirname, '..', 'site', 'index.html'), 'utf8');
-  const asked = new Set([...html.matchAll(/RoomSound\.play\('([a-z]+)'/g), ...html.matchAll(/S\.play\('([a-z]+)'/g)].map((m) => m[1]));
+  const room = fs.readFileSync(path.join(root, 'src', 'scripts', 'room.js'), 'utf8');
+  const asked = new Set([...room.matchAll(/RoomSound\.play\('([a-z]+)'/g), ...room.matchAll(/S\.play\('([a-z]+)'/g)].map((m) => m[1]));
   for (const n of ['purr', 'meow']) asked.add(n);
   for (const name of asked) assert.ok(S.names.includes(name), `missing sound: ${name}`);
-  assert.ok(html.indexOf('src="room/sound.js"') > 0 && html.indexOf('src="room/sound.js"') < html.lastIndexOf('<script>'), 'sound.js loads before the page script');
+  assert.match(room, /import \{ RoomSound \} from '\.\/sound\.js';/);
+  assert.match(room, /window\.RoomSound = RoomSound;/);
 });

@@ -1,8 +1,8 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const A = require('../site/room/album.js');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import * as A from '../src/scripts/album.js';
 
 const photo = (id, extra = {}) => ({ id, image: id + '.jpg', title: '', note: '', place: '', taken_at: '', ...extra });
 
@@ -71,20 +71,22 @@ test('the back of a print says what is known and nothing more', () => {
 });
 
 test('the page, nginx and PocketBase migration are wired for the photo book', () => {
-  const root = path.join(__dirname, '..');
-  const html = fs.readFileSync(path.join(root, 'site', 'index.html'), 'utf8');
+  const root = path.join(import.meta.dirname, '..');
+  const html = fs.readFileSync(path.join(root, 'src', 'pages', 'index.astro'), 'utf8');
+  const room = fs.readFileSync(path.join(root, 'src', 'scripts', 'room.js'), 'utf8');
   const nginx = fs.readFileSync(path.join(root, 'nginx.conf'), 'utf8');
   const migration = fs.readFileSync(path.join(root, 'pocketbase', 'pb_migrations', '1764400000_photos.js'), 'utf8');
 
   assert.match(html, /id="albumOv"/);
-  assert.match(html, /src="room\/album\.js"/);
-  assert.match(html, /hot-album' \|\| el\.id === 'hot-frames'/);
+  assert.match(room, /import \* as RoomAlbum from '\.\/album\.js';/);
+  assert.match(room, /window\.RoomAlbum = RoomAlbum;/);
+  assert.match(room, /hot-album' \|\| el\.id === 'hot-frames'/);
   assert.match(html, /id="bookPageL"/);
   assert.match(html, /id="bookPageR"/);
   assert.match(html, /id="bookCover"/);
   assert.doesNotMatch(html, /win-photos|data-open="photos"/, 'the old Photos window should be gone');
   for (const f of ['book-open.webp', 'book-cover.webp', 'book-page-l.webp', 'book-page-r.webp']) {
-    assert.ok(fs.existsSync(path.join(root, 'site', 'room', f)), `missing ${f}`);
+    assert.ok(fs.existsSync(path.join(root, 'public', 'room', f)), `missing ${f}`);
   }
   assert.match(nginx, /location = \/api\/collections\/photos\/records/);
   assert.match(nginx, /location \^~ \/api\/files\/photos\//);

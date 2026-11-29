@@ -1,6 +1,6 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const L = require('../site/room/logic.js');
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as L from '../src/scripts/logic.js';
 
 test('Easter Sunday', () => {
   assert.deepEqual(L.easter(2024), { m: 3, d: 31 });

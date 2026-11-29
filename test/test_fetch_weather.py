@@ -54,7 +54,7 @@ class WriteTests(unittest.TestCase):
 
 class SyncTests(unittest.TestCase):
     def test_url_matches_the_page_logic(self):
-        js = (ROOT / "site" / "room" / "logic.js").read_text()
+        js = (ROOT / "src" / "scripts" / "logic.js").read_text()
         body = js[js.index("function openMeteoUrl"):]
         js_url = "".join(re.findall(r"'([^']*)'", body[:body.index("}")]))
         self.assertEqual(js_url, fw.URL)
